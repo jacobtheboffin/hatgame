@@ -87,7 +87,7 @@
   <header class="w-full max-w-2xl mx-auto pt-6 pb-2 px-4 flex items-center justify-between">
     <div class="flex items-center gap-3">
       <!-- Bowler / Trilby Hat SVG Motif -->
-      <div class="w-11 h-11 rounded-2xl bg-slate-900 text-amber-50 flex items-center justify-center shadow-md">
+      <div class="w-11 h-11 rounded-2xl bg-slate-900 text-amber-50 flex items-center justify-center shadow-md shrink-0">
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 4C8.5 4 6.5 6.5 6.2 10.5C6.1 11.8 6 13 6 14H18C18 13 17.9 11.8 17.8 10.5C17.5 6.5 15.5 4 12 4ZM3 15.5C3 14.7 4.2 14 6 14H18C19.8 14 21 14.7 21 15.5C21 17 17.2 18 12 18C6.8 18 3 17 3 15.5Z"/>
           <path d="M6.1 12.2H17.9V13.6H6.1V12.2Z" fill="#d97706"/>
@@ -103,7 +103,20 @@
       </div>
     </div>
 
-    <!-- Main Content Container -->
+    <!-- Sound Toggle Button -->
+    <button id="sound-toggle-btn" type="button" title="Toggle sound effects"
+      class="w-10 h-10 rounded-xl bg-white/90 border border-stone-200 text-slate-700 hover:bg-stone-100 flex items-center justify-center shadow-xs btn-tactile shrink-0">
+      <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+      </svg>
+      <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Content Container -->
   <main class="w-full max-w-2xl mx-auto px-4 py-4 flex-grow flex flex-col justify-center">
 
     <!-- Toast / Notification Banner (Replaces alert()) -->
@@ -135,13 +148,13 @@
           </label>
           <div class="flex items-center gap-2">
             <button type="button" id="dec-teams-btn"
-              class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-slate-800 font-bold text-lg hover:bg-stone-100 btn-tactile flex items-center justify-center">
+              class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-slate-800 font-bold text-lg hover:bg-stone-100 btn-tactile flex items-center justify-center shrink-0">
               −
             </button>
             <input id="team-count-input" type="number" min="2" max="10" value="3"
               class="w-full h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
             <button type="button" id="inc-teams-btn"
-              class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-slate-800 font-bold text-lg hover:bg-stone-100 btn-tactile flex items-center justify-center">
+              class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-slate-800 font-bold text-lg hover:bg-stone-100 btn-tactile flex items-center justify-center shrink-0">
               +
             </button>
           </div>
@@ -154,11 +167,11 @@
           </label>
           <div class="flex items-center gap-2">
             <input id="timer-seconds-input" type="number" min="10" max="300" value="45"
-              class="w-24 h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <div class="flex flex-wrap gap-1.5 flex-1">
-              <button type="button" data-sec="30" class="preset-sec-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">30s</button>
-              <button type="button" data-sec="45" class="preset-sec-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 btn-tactile">45s</button>
-              <button type="button" data-sec="60" class="preset-sec-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">60s</button>
+              class="w-20 h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shrink-0" />
+            <div class="flex gap-1.5 flex-1">
+              <button type="button" data-sec="30" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">30s</button>
+              <button type="button" data-sec="45" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 btn-tactile">45s</button>
+              <button type="button" data-sec="60" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">60s</button>
             </div>
           </div>
         </div>
@@ -223,7 +236,7 @@
           The Hair Blair Bunch
         </h2>
         <p class="text-sm text-slate-600 font-medium">
-          Pass the device to this team's clue-giver!
+          Pass the device to this team's clue-giver! (<span id="ready-duration-label">45</span>s on the clock)
         </p>
       </div>
 
@@ -238,7 +251,7 @@
         <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
           <li>Describe the band without saying any part of their name or song names.</li>
           <li>No "sounds like", rhyming clues, or spelling out letters.</li>
-          </ul>
+        </ul>
       </div>
 
       <!-- Ready CTA -->
@@ -380,12 +393,9 @@
   <!-- ========================================== -->
   <script>
     /**
-     * 1. PRE-LOADED BANDS POOL (130+ iconic & recognizable bands/artists + subtle Peep Show nods)
-     * Once drawn (whether Correct, Wrong, or Skipped), a band is removed from `availableBands`
-     * so it can NEVER appear again throughout the entire game.
+     * 1. PRE-LOADED BANDS POOL (Deduplicated list of iconic & recognizable bands/artists)
      */
-    const MASTER_BAND_LIST = [
-      // Classic & British Icons (Peep Show era & staples)
+    const MASTER_BAND_LIST = Array.from(new Set([
       "Snow Patrol", "Kasabian", "Coldplay", "Oasis", "Blur", "Pulp", 
       "Radiohead", "Arctic Monkeys", "The Beatles", "The Rolling Stones", "Queen",
       "Pink Floyd", "Led Zeppelin", "The Who", "The Clash", "Sex Pistols",
@@ -402,7 +412,7 @@
       "Fightstar", "Four Year Strong", "Gojira", "Hacktivist", "Hands Like Houses", "Heart of a Coward", "Holding Absence", "The Home Team", 
       "I Prevail", "Issues", "Jakub Zytecki", "Jimmy Eat World", "Katy Perry", "Kids in Glass Houses", "Killswitch Engage", "Knocked Loose", 
       "KoRn", "Lamb of God", "Landmvrks", "Limp Bizkit", "Linkin Park", "Lostprophets", "Machine Head", "Mastodon", "Memphis May Fire", "Metallica", 
-      "Loathe", "The Lonely Island", "Lower Than Atlantis", "Mallory Knox", "Marmozets", "Mastodon", "Memphis May Fire", "Modestep", 
+      "Loathe", "The Lonely Island", "Lower Than Atlantis", "Mallory Knox", "Marmozets", "Modestep", 
       "Mudvayne", "My Chemical Romance", "New Found Glory", "Nickelback", "Nine Inch Nails", "Northlane", "Novelists", 
       "Oceans Ate Alaska", "Of Mice and Men", "Paramore", "Pendulum", "Periphery", "The Plot In You", "Polaris", "The Police", 
       "President", "Primus", "Protest The Hero", "Pvris", "Rise Against", "Rolo Tomassi", "sace6", "Scene Queen", 
@@ -411,40 +421,33 @@
       "Thirty Seconds to Mars", "Thrice", "Tool", "Trivium", "Turnstile", "Thornhill", "Turbowolf", "Underoath", "Unprocessed", 
       "Varials", "Veil of Maya", "Vianova", "Void of Vision", "Volumes", "Vukovi", "Wage War", "Wargasm", "We Came As Romans", 
       "While She Sleeps", "Windwaker", "Yellowcard", "Young Guns", "You Me At Six", "Boards of Canada", "Chappell Roan", "Hozier",
-      "Bilmuri", "High Vis", "Europe", "Amyl and the Sniffers", "Fontaines D.C.", "Raye", "Ariana Grande", "The Weeknd", 
+      "High Vis", "Europe", "Amyl and the Sniffers", "Fontaines D.C.", "Raye", "Ariana Grande", "The Weeknd", 
       "Kneecap", "Viagra Boys", "Slayyyter", "Ashnikko", "Grimes", "100 gecs", "Denzel Curry", "Lewis Capaldi", "The Midnight", "Lebrock", 
       "Sabrina Carpenter", "Olivia Rodrigo", "Doja Cat", "Billie Eilish", "Lizzo", "Megan Thee Stallion",
-
-      // Global Rock, Pop & Indie Legends
       "Nirvana", "Foo Fighters", "Red Hot Chili Peppers", "Pearl Jam", "Soundgarden",
       "Green Day", "Blink-182", "Weezer", "The Strokes", "The Killers",
       "Kings of Leon", "Vampire Weekend", "Arcade Fire", 
       "MGMT", "Tame Impala", "The White Stripes", "The Black Keys", "Queens of the Stone Age",
-      "System of a Down", "Rage Against the Machine", "Linkin Park", "Metallica",
+      "System of a Down", "Rage Against the Machine",
       "Iron Maiden", "Black Sabbath", "AC/DC", "Guns N' Roses", "Aerosmith",
       "Bon Jovi", "U2", "R.E.M.", "Talking Heads", "Blondie", "Fleetwood Mac",
       "ABBA", "Bee Gees", "Earth, Wind & Fire", 
       "Spice Girls", "Take That", "Backstreet Boys",
       "Wu-Tang Clan", "Beastie Boys",
-
-      // 2000s-2020s Favorites & Pub Quiz Classics
       "Florence + The Machine", "Mumford & Sons", "Bastille", "The 1975",
       "Wolf Alice", "Foals", "Two Door Cinema Club",
       "Royal Blood", "Biffy Clyro", "Idles",
-      "Fontaines D.C.", "Wet Leg", "Paramore", "Fall Out Boy", "My Chemical Romance",
-      "Twenty One Pilots", "Imagine Dragons",
+      "Wet Leg", "Twenty One Pilots", "Imagine Dragons",
       "One Direction", "Girls Aloud",
       "S Club 7", "Busted", "McFly", "Scissor Sisters",
       "Hot Chip", "Chase & Status",
-
-      // Iconic Solo Artists & Fronted Acts Often Named in Hat Games
       "David Bowie", "Elton John", "Amy Winehouse", "Adele",
       "Ed Sheeran", "Stormzy", "Dizzee Rascal", "The Streets",
       "Madonna", "Prince", "Michael Jackson", "Beyoncé",
       "Rihanna", "Lady Gaga", "Taylor Swift", "Kanye West", "Eminem",
       "Bob Marley & The Wailers", "Stevie Wonder", 
       "Johnny Cash", "Dolly Parton", "Bruce Springsteen", "Bob Dylan"
-    ];
+    ]));
 
     /**
      * Fun Peep Show-inspired default team names
@@ -466,20 +469,20 @@
      * Game State Object
      */
     const state = {
-      teams: [],               // Array of { id, name, score, wrongCount, skipCount }
-      roundDuration: 45,       // Seconds per turn
-      cycleNumber: 1,          // Current full round cycle
-      unplayedTeamIds: [],     // IDs of teams yet to play in the current cycle
-      currentTeamId: null,     // ID of the team currently up/playing
-      turnScore: 0,            // Correct guesses in the active turn
-      availableBands: [],      // Remaining unused bands in the hat
-      usedBands: new Set(),    // Tracks every band shown so far (never repeated)
-      currentBand: null,       // Band currently displayed on screen
-      timeLeft: 45,            // Countdown value
-      timerInterval: null,     // setInterval reference
-      isTurnActive: false,     // Guard flag during active timer
-      soundEnabled: true,      // Web Audio sound effects toggle
-      audioCtx: null           // Lazy-initialized Web Audio API context
+      teams: [],
+      roundDuration: 45,
+      cycleNumber: 1,
+      unplayedTeamIds: [],
+      currentTeamId: null,
+      turnScore: 0,
+      availableBands: [],
+      usedBands: new Set(),
+      currentBand: null,
+      timeLeft: 45,
+      timerInterval: null,
+      isTurnActive: false,
+      soundEnabled: true,
+      audioCtx: null
     };
 
     // DOM Elements Cache
@@ -496,7 +499,7 @@
     const hatCounterBadge = document.getElementById("hat-counter-badge");
 
     /**
-     * Web Audio API Sound Effects (No external URLs needed)
+     * Web Audio API Sound Effects
      */
     function playSound(type) {
       if (!state.soundEnabled) return;
@@ -517,16 +520,14 @@
         gain.connect(ctx.destination);
 
         if (type === "correct") {
-          // Cheerful rising two-tone chime
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
           gain.gain.setValueAtTime(0.18, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
           osc.start(now);
           osc.stop(now + 0.25);
         } else if (type === "wrong") {
-          // Low dull buzz
           osc.type = "sawtooth";
           osc.frequency.setValueAtTime(150, now);
           osc.frequency.linearRampToValueAtTime(110, now + 0.22);
@@ -535,7 +536,6 @@
           osc.start(now);
           osc.stop(now + 0.24);
         } else if (type === "skip") {
-          // Neutral quick tap
           osc.type = "sine";
           osc.frequency.setValueAtTime(340, now);
           gain.gain.setValueAtTime(0.12, now);
@@ -543,7 +543,6 @@
           osc.start(now);
           osc.stop(now + 0.12);
         } else if (type === "tick") {
-          // Urgent final-seconds tick
           osc.type = "sine";
           osc.frequency.setValueAtTime(880, now);
           gain.gain.setValueAtTime(0.08, now);
@@ -551,7 +550,6 @@
           osc.start(now);
           osc.stop(now + 0.06);
         } else if (type === "timeup") {
-          // End of round buzzer horn
           osc.type = "sawtooth";
           osc.frequency.setValueAtTime(220, now);
           osc.frequency.setValueAtTime(165, now + 0.18);
@@ -566,7 +564,7 @@
     }
 
     /**
-     * Toast Notification Helper (Replaces alert/confirm)
+     * Toast Notification Helper
      */
     let toastTimeout = null;
     function showToast(msg) {
@@ -614,7 +612,6 @@
       if (count > 10) count = 10;
       teamCountInput.value = count;
 
-      // Capture current values if preserving
       const existingValues = [];
       if (preserveExisting && !randomizeNames) {
         teamInputsContainer.querySelectorAll("input").forEach(inp => {
@@ -622,7 +619,6 @@
         });
       }
 
-      // Shuffle Peep Show names if requested
       let namePool = [...PEEP_SHOW_TEAM_NAMES];
       if (randomizeNames) {
         namePool.sort(() => Math.random() - 0.5);
@@ -683,14 +679,12 @@
         timerSecondsInput.value = 300;
       }
 
-      // Build teams array (fallback to Peep Show placeholder if left blank)
       const usedNames = new Set();
       state.teams = inputs.map((inp, idx) => {
         let rawName = inp.value.trim();
         if (!rawName) {
           rawName = inp.dataset.defaultName || `Team ${idx + 1}`;
         }
-        // Ensure unique display names if two teams share identical text
         let uniqueName = rawName;
         let suffix = 2;
         while (usedNames.has(uniqueName.toLowerCase())) {
@@ -713,7 +707,6 @@
       state.availableBands = shuffleArray(MASTER_BAND_LIST);
       updateHatCounterUI();
 
-      // Hide previous turn recap on very first turn
       document.getElementById("last-turn-recap").classList.add("hidden");
 
       startCycle();
@@ -738,7 +731,6 @@
      */
     function pickNextRandomTeam() {
       if (state.unplayedTeamIds.length === 0) {
-        // Every team has gone in this cycle -> Show Leaderboard
         showLeaderboard();
         return;
       }
@@ -776,16 +768,14 @@
         return false;
       }
 
-      // Pop the next band so it is permanently removed from the hat
       const nextBand = state.availableBands.pop();
       state.usedBands.add(nextBand);
       state.currentBand = nextBand;
 
-      // Animate paper slip card
       const cardEl = document.getElementById("band-card-container");
       const nameEl = document.getElementById("current-band-name");
       cardEl.classList.remove("animate-draw");
-      void cardEl.offsetWidth; // Trigger reflow for animation restart
+      void cardEl.offsetWidth;
       nameEl.textContent = nextBand;
       cardEl.classList.add("animate-draw");
 
@@ -808,13 +798,11 @@
       document.getElementById("active-turn-score").textContent = "0";
       updateTimerVisuals();
 
-      // Draw the first band immediately
       const hasBand = drawNextBand();
       if (!hasBand) return;
 
       showScreen("gameplay");
 
-      // Clear any stray intervals and start 1-second countdown
       clearInterval(state.timerInterval);
       state.timerInterval = setInterval(() => {
         state.timeLeft -= 1;
@@ -869,7 +857,6 @@
         playSound("skip");
       }
 
-      // Immediately draw a new band (the previous band is already removed from availableBands)
       drawNextBand();
     }
 
@@ -887,7 +874,6 @@
 
       const team = state.teams.find(t => t.id === state.currentTeamId);
 
-      // Populate recap banner for the next team's Ready screen
       if (team) {
         document.getElementById("recap-team-name").textContent = team.name;
         document.getElementById("recap-team-score").textContent = state.turnScore;
@@ -895,7 +881,6 @@
         document.getElementById("last-turn-recap").classList.remove("hidden");
       }
 
-      // Check if all teams have gone in this cycle or if hat ran out
       if (state.unplayedTeamIds.length === 0 || state.availableBands.length === 0) {
         showLeaderboard();
       } else {
@@ -910,14 +895,12 @@
       clearInterval(state.timerInterval);
       state.isTurnActive = false;
 
-      // Sort teams descending by Correct score
       const rankedTeams = [...state.teams].sort((a, b) => b.score - a.score);
       const topScore = rankedTeams.length > 0 ? rankedTeams[0].score : 0;
       const leaders = rankedTeams.filter(t => t.score === topScore);
 
       document.getElementById("leaderboard-cycle-label").textContent = `End of Round ${state.cycleNumber}`;
 
-      // Winner / Co-leaders highlight
       const winnerNameEl = document.getElementById("winner-name");
       const winnerSubEl = document.getElementById("winner-score-sub");
       if (leaders.length === 1) {
@@ -927,7 +910,6 @@
       }
       winnerSubEl.textContent = `${topScore} Correct Band${topScore === 1 ? "" : "s"} Guessed`;
 
-      // Populate ranked list
       const listEl = document.getElementById("leaderboard-list");
       listEl.innerHTML = "";
 
@@ -963,13 +945,12 @@
         listEl.appendChild(row);
       });
 
-      // Update remaining bands status & disable "Play Another Round" if hat is empty
       const remainingCount = state.availableBands.length;
       const statusEl = document.getElementById("leaderboard-hat-status");
       const anotherBtn = document.getElementById("play-another-round-btn");
 
       if (remainingCount === 0) {
-        statusEl.textContent = "All 130 bands have been pulled from the hat! Start a New Game to refill.";
+        statusEl.textContent = `All ${MASTER_BAND_LIST.length} bands have been pulled from the hat! Start a New Game to refill.`;
         anotherBtn.disabled = true;
         anotherBtn.classList.add("opacity-50", "cursor-not-allowed");
       } else {
@@ -1011,7 +992,6 @@
       renderTeamInputs(false, true);
     });
 
-    // Timer preset buttons (30s, 45s, 60s)
     document.querySelectorAll(".preset-sec-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const sec = btn.dataset.sec;
@@ -1025,18 +1005,12 @@
       });
     });
 
-    // Start Game
     document.getElementById("start-game-btn").addEventListener("click", startNewGame);
-
-    // Ready Screen -> Start Turn
     document.getElementById("team-ready-btn").addEventListener("click", startTeamTurn);
-
-    // Gameplay Action Buttons
     document.getElementById("btn-correct").addEventListener("click", () => handleBandAction("correct"));
     document.getElementById("btn-wrong").addEventListener("click", () => handleBandAction("wrong"));
     document.getElementById("btn-skip").addEventListener("click", () => handleBandAction("skip"));
 
-    // Keyboard shortcuts during active gameplay (Optional convenience for desktop users)
     document.addEventListener("keydown", (e) => {
       if (!state.isTurnActive) return;
       if (e.key === "ArrowRight" || e.key === "Enter") {
@@ -1051,7 +1025,6 @@
       }
     });
 
-    // Leaderboard -> Play Another Round (keeps scores & remaining unused bands)
     document.getElementById("play-another-round-btn").addEventListener("click", () => {
       if (state.availableBands.length === 0) return;
       state.cycleNumber += 1;
@@ -1059,7 +1032,6 @@
       startCycle();
     });
 
-    // Leaderboard -> New Game (reset back to setup)
     document.getElementById("new-game-btn").addEventListener("click", () => {
       clearInterval(state.timerInterval);
       state.isTurnActive = false;
@@ -1068,7 +1040,6 @@
       showScreen("setup");
     });
 
-    // Sound Toggle
     document.getElementById("sound-toggle-btn").addEventListener("click", () => {
       state.soundEnabled = !state.soundEnabled;
       document.getElementById("icon-sound-on").classList.toggle("hidden", !state.soundEnabled);
@@ -1076,7 +1047,6 @@
       showToast(state.soundEnabled ? "Sound effects enabled" : "Sound effects muted");
     });
 
-    // Initial Boot
     window.addEventListener("DOMContentLoaded", () => {
       state.availableBands = [...MASTER_BAND_LIST];
       updateHatCounterUI();
