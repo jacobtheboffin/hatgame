@@ -98,29 +98,12 @@
           The Hat Game
         </h1>
         <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
-          Apollo House Flatshare Edition • <span id="hat-counter-badge" class="text-amber-700 font-semibold">130 bands in the hat</span>
+          THE GAME IS TRADITIONAL • <span id="hat-counter-badge" class="text-amber-700 font-semibold">130 bands in the hat</span>
         </p>
       </div>
     </div>
 
-    <!-- Sound Toggle & Quick Reset -->
-    <div class="flex items-center gap-2">
-      <button id="sound-toggle-btn" type="button" title="Toggle Sound Effects"
-        class="p-2.5 rounded-xl bg-white/80 hover:bg-white text-slate-700 border border-slate-200/80 shadow-sm btn-tactile"
-        aria-label="Toggle Sound Effects">
-        <!-- Sound On Icon -->
-        <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
-        </svg>
-        <!-- Sound Off Icon -->
-        <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
-        </svg>
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Content Container -->
+    <!-- Main Content Container -->
   <main class="w-full max-w-2xl mx-auto px-4 py-4 flex-grow flex flex-col justify-center">
 
     <!-- Toast / Notification Banner (Replaces alert()) -->
@@ -139,7 +122,7 @@
         </span>
         <h2 class="text-2xl font-extrabold text-slate-900">Set Up Your Teams</h2>
         <p class="text-sm text-slate-600 mt-1">
-          "Obviously it's not really delicious hot chocolate, it's just names of bands in a hat."
+          "Try not to be a filthy yellow"
         </p>
       </div>
 
@@ -250,13 +233,12 @@
           <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
             <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
           </svg>
-          Quick Rules (<span id="ready-duration-label">45</span> Seconds)
+          Quick Rules
         </h3>
         <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
-          <li>Describe the band on the slip without saying any part of their name.</li>
+          <li>Describe the band without saying any part of their name or song names.</li>
           <li>No "sounds like", rhyming clues, or spelling out letters.</li>
-          <li>Every slip pulled is permanently removed from the hat!</li>
-        </ul>
+          </ul>
       </div>
 
       <!-- Ready CTA -->
@@ -404,50 +386,64 @@
      */
     const MASTER_BAND_LIST = [
       // Classic & British Icons (Peep Show era & staples)
-      "Snow Patrol", "Kasabian", "Coldplay", "Oasis", "Blur", "Pulp", "Suede",
+      "Snow Patrol", "Kasabian", "Coldplay", "Oasis", "Blur", "Pulp", 
       "Radiohead", "Arctic Monkeys", "The Beatles", "The Rolling Stones", "Queen",
       "Pink Floyd", "Led Zeppelin", "The Who", "The Clash", "Sex Pistols",
-      "The Smiths", "Joy Division", "New Order", "The Cure", "Depeche Mode",
-      "The Stone Roses", "Happy Mondays", "Primal Scream", "The Verve",
-      "Supergrass", "Kaiser Chiefs", "Franz Ferdinand", "Bloc Party",
-      "The Libertines", "Babyshambles", "Razorlight", "The Kooks", "Keane",
-      "Travis", "Stereophonics", "Manic Street Preachers", "Muse", "Placebo",
-      "Gorillaz", "The Prodigy", "Chemical Brothers", "Fatboy Slim", "Massive Attack",
-      "Portishead", "Underworld", "Faithless", "Daft Punk", "Jamiroquai",
+      "The Smiths", "Joy Division", "New Order", "The Cure", "Attack Attack!", "Avenged Sevenfold",
+      "The Stone Roses", "After the Burial", "Alexisonfire", "Alice in Chains", "Alien Ant Farm",
+      "Supergrass", "Kaiser Chiefs", "Franz Ferdinand", "Bloc Party", "Avicii", "Babymetal", "Bad Omens",
+      "The Libertines", "Razorlight", "The Kooks", "Barenaked Ladies", "Bilmuri", "Boston Manor", "Boys Like Girls", 
+      "Muse", "Placebo", "Alkaline Trio", "All That Remains", "Alpha Wolf", "Breaking Benjamin", "Bring Me The Horizon", 
+      "Gorillaz", "The Prodigy", "Chemical Brothers", "Fatboy Slim", "Bullet for my Valentine", "Bryan Adams", 
+      "Daft Punk", "Jamiroquai", "Angels and Airwaves", "Arcane Roots", "Architects", "Bury Tomorrow", "The Callous Daoboys", 
+      "Carly Rae Jepsen", "The Chainsmokers", "Charli XCX", "Chunk! No, Captain Chunk!", "Comeback Kid", "Converge", "Crossfaith",
+      "The Darkness", "Dayseeker", "A Day to Remember", "Deftones", "The Devil Wears Prada", "The Dillenger Escape Plan", "Don Broco", 
+      "Dream Theatre", "Duran Duran", "Electric Callboy", "Enter Shikari", "Every Time I Die", "Evanescence", "Fall Out Boy", 
+      "Fightstar", "Four Year Strong", "Gojira", "Hacktivist", "Hands Like Houses", "Heart of a Coward", "Holding Absence", "The Home Team", 
+      "I Prevail", "Issues", "Jakub Zytecki", "Jimmy Eat World", "Katy Perry", "Kids in Glass Houses", "Killswitch Engage", "Knocked Loose", 
+      "KoRn", "Lamb of God", "Landmvrks", "Limp Bizkit", "Linkin Park", "Lostprophets", "Machine Head", "Mastodon", "Memphis May Fire", "Metallica", 
+      "Loathe", "The Lonely Island", "Lower Than Atlantis", "Mallory Knox", "Marmozets", "Mastodon", "Memphis May Fire", "Modestep", 
+      "Mudvayne", "My Chemical Romance", "New Found Glory", "Nickelback", "Nine Inch Nails", "Northlane", "Novelists", 
+      "Oceans Ate Alaska", "Of Mice and Men", "Paramore", "Pendulum", "Periphery", "The Plot In You", "Polaris", "The Police", 
+      "President", "Primus", "Protest The Hero", "Pvris", "Rise Against", "Rolo Tomassi", "sace6", "Scene Queen", 
+      "Siamese", "Sikth", "Silent Planet", "Skindred", "Sleep Token", "Slipknot", "Spiritbox", "Starset", "Static Dress", 
+      "Story of the Year", "Stray from the Path", "Superlove", "Tallah", "Ten56", "Tenacious D", "Texas In July", 
+      "Thirty Seconds to Mars", "Thrice", "Tool", "Trivium", "Turnstile", "Thornhill", "Turbowolf", "Underoath", "Unprocessed", 
+      "Varials", "Veil of Maya", "Vianova", "Void of Vision", "Volumes", "Vukovi", "Wage War", "Wargasm", "We Came As Romans", 
+      "While She Sleeps", "Windwaker", "Yellowcard", "Young Guns", "You Me At Six", "Boards of Canada", "Chappell Roan", "Hozier",
+      "Bilmuri", "High Vis", "Europe", "Amyl and the Sniffers", "Fontaines D.C.", "Raye", "Ariana Grande", "The Weeknd", 
+      "Kneecap", "Viagra Boys", "Slayyyter", "Ashnikko", "Grimes", "100 gecs", "Denzel Curry", "Lewis Capaldi", "The Midnight", "Lebrock", 
+      "Sabrina Carpenter", "Olivia Rodrigo", "Doja Cat", "Billie Eilish", "Lizzo", "Megan Thee Stallion",
 
       // Global Rock, Pop & Indie Legends
       "Nirvana", "Foo Fighters", "Red Hot Chili Peppers", "Pearl Jam", "Soundgarden",
       "Green Day", "Blink-182", "Weezer", "The Strokes", "The Killers",
-      "Kings of Leon", "Vampire Weekend", "Arcade Fire", "LCD Soundsystem",
+      "Kings of Leon", "Vampire Weekend", "Arcade Fire", 
       "MGMT", "Tame Impala", "The White Stripes", "The Black Keys", "Queens of the Stone Age",
       "System of a Down", "Rage Against the Machine", "Linkin Park", "Metallica",
       "Iron Maiden", "Black Sabbath", "AC/DC", "Guns N' Roses", "Aerosmith",
       "Bon Jovi", "U2", "R.E.M.", "Talking Heads", "Blondie", "Fleetwood Mac",
-      "Eagles", "ABBA", "Bee Gees", "Earth, Wind & Fire", "Kool & The Gang",
-      "Spice Girls", "Take That", "Westlife", "Backstreet Boys", "NSYNC",
-      "Destiny's Child", "TLC", "OutKast", "Wu-Tang Clan", "Beastie Boys",
-      "Public Enemy", "A Tribe Called Quest", "Run-D.M.C.", "De La Soul",
+      "ABBA", "Bee Gees", "Earth, Wind & Fire", 
+      "Spice Girls", "Take That", "Backstreet Boys",
+      "Wu-Tang Clan", "Beastie Boys",
 
       // 2000s-2020s Favorites & Pub Quiz Classics
       "Florence + The Machine", "Mumford & Sons", "Bastille", "The 1975",
-      "Wolf Alice", "Foals", "Two Door Cinema Club", "Bombay Bicycle Club",
-      "Alt-J", "Glass Animals", "Royal Blood", "Biffy Clyro", "Idles",
+      "Wolf Alice", "Foals", "Two Door Cinema Club",
+      "Royal Blood", "Biffy Clyro", "Idles",
       "Fontaines D.C.", "Wet Leg", "Paramore", "Fall Out Boy", "My Chemical Romance",
-      "Twenty One Pilots", "Imagine Dragons", "Maroon 5", "OneRepublic",
-      "Little Mix", "One Direction", "Girls Aloud", "Sugababes", "Steps",
-      "S Club 7", "Busted", "McFly", "Scissor Sisters", "Goldfrapp",
-      "Hot Chip", "Metronomy", "Disclosure", "Rudimental", "Chase & Status",
+      "Twenty One Pilots", "Imagine Dragons",
+      "One Direction", "Girls Aloud",
+      "S Club 7", "Busted", "McFly", "Scissor Sisters",
+      "Hot Chip", "Chase & Status",
 
       // Iconic Solo Artists & Fronted Acts Often Named in Hat Games
-      "David Bowie", "Elton John", "Kate Bush", "Amy Winehouse", "Adele",
-      "Ed Sheeran", "Stormzy", "Skepta", "Dizzee Rascal", "The Streets",
-      "Madonna", "Prince", "Michael Jackson", "Whitney Houston", "Beyoncé",
+      "David Bowie", "Elton John", "Amy Winehouse", "Adele",
+      "Ed Sheeran", "Stormzy", "Dizzee Rascal", "The Streets",
+      "Madonna", "Prince", "Michael Jackson", "Beyoncé",
       "Rihanna", "Lady Gaga", "Taylor Swift", "Kanye West", "Eminem",
-      "Bob Marley & The Wailers", "Stevie Wonder", "Marvin Gaye", "Aretha Franklin",
-      "Johnny Cash", "Dolly Parton", "Bruce Springsteen", "Bob Dylan",
-
-      // Subtle Peep Show Band Name Easter Eggs
-      "The Hair Blair Bunch", "Curse These Metal Hands", "Danny Dyer's Chocolate Homunculus"
+      "Bob Marley & The Wailers", "Stevie Wonder", 
+      "Johnny Cash", "Dolly Parton", "Bruce Springsteen", "Bob Dylan"
     ];
 
     /**
