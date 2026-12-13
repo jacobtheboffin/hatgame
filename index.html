@@ -6,7 +6,7 @@
   <title>The Hat Game — Peep Show Edition</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Special Elite (for that typewriter/folded slip of paper vibe) -->
+  <!-- Google Fonts: Inter & Special Elite -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
@@ -119,7 +119,7 @@
   <!-- Main Content Container -->
   <main class="w-full max-w-2xl mx-auto px-4 py-4 flex-grow flex flex-col justify-center">
 
-    <!-- Toast / Notification Banner (Replaces alert()) -->
+    <!-- Toast / Notification Banner -->
     <div id="toast-banner" class="hidden mb-4 px-4 py-3 rounded-2xl bg-slate-900 text-amber-50 text-sm font-medium shadow-lg flex items-center justify-between transition-all">
       <span id="toast-message">Notification message</span>
       <button type="button" onclick="hideToast()" class="ml-3 text-slate-400 hover:text-white font-bold px-2">✕</button>
@@ -133,15 +133,44 @@
         <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
           House Rules & Setup
         </span>
-        <h2 class="text-2xl font-extrabold text-slate-900">Set Up Your Teams</h2>
+        <h2 class="text-2xl font-extrabold text-slate-900">Set Up Your Game</h2>
         <p class="text-sm text-slate-600 mt-1">
           "Try not to be a filthy yellow"
         </p>
       </div>
 
-      <!-- Number of Teams & Round Timer Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Number of Teams Selector -->
+      <!-- Mode Selector Tabs -->
+      <div class="bg-stone-100 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 border border-stone-200/80">
+        <button type="button" id="mode-teams-btn"
+          class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-amber-50 shadow-xs transition-all">
+          Pre-Set Teams
+        </button>
+        <button type="button" id="mode-players-btn"
+          class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition-all">
+          Individual Players
+        </button>
+      </div>
+
+      <!-- Timer Duration Selector -->
+      <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
+        <label for="timer-seconds-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+          Seconds Per Turn
+        </label>
+        <div class="flex items-center gap-2">
+          <input id="timer-seconds-input" type="number" min="10" max="300" value="45"
+            class="w-24 h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shrink-0" />
+          <div class="flex gap-1.5 flex-1">
+            <button type="button" data-sec="30" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">30s</button>
+            <button type="button" data-sec="45" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 btn-tactile">45s</button>
+            <button type="button" data-sec="60" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">60s</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- PANEL A: PRE-SET TEAMS SETUP               -->
+      <!-- ========================================== -->
+      <div id="setup-panel-teams" class="space-y-5">
         <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
           <label for="team-count-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
             Number of Teams (2–10)
@@ -160,36 +189,95 @@
           </div>
         </div>
 
-        <!-- Timer Duration Selector -->
-        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
-          <label for="timer-seconds-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-            Seconds Per Turn
-          </label>
-          <div class="flex items-center gap-2">
-            <input id="timer-seconds-input" type="number" min="10" max="300" value="45"
-              class="w-20 h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shrink-0" />
-            <div class="flex gap-1.5 flex-1">
-              <button type="button" data-sec="30" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">30s</button>
-              <button type="button" data-sec="45" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 btn-tactile">45s</button>
-              <button type="button" data-sec="60" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">60s</button>
-            </div>
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Team Names
+            </label>
+            <button type="button" id="shuffle-names-btn"
+              class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline decoration-amber-400 underline-offset-2">
+              Randomize Peep Show Names
+            </button>
+          </div>
+          <div id="team-inputs-container" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+            <!-- Dynamically populated team inputs -->
           </div>
         </div>
       </div>
 
-      <!-- Dynamic Team Names Container -->
-      <div>
-        <div class="flex items-center justify-between mb-2">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
-            Team Names
-          </label>
-          <button type="button" id="shuffle-names-btn"
-            class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline decoration-amber-400 underline-offset-2">
-            Randomize Peep Show Names
-          </button>
+      <!-- ========================================== -->
+      <!-- PANEL B: INDIVIDUAL PLAYERS SETUP          -->
+      <!-- ========================================== -->
+      <div id="setup-panel-players" class="hidden space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
+            <label for="player-count-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+              Number of People (4–20)
+            </label>
+            <div class="flex items-center gap-2">
+              <button type="button" id="dec-players-btn"
+                class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-slate-800 font-bold text-lg hover:bg-stone-100 btn-tactile flex items-center justify-center shrink-0">
+                −
+              </button>
+              <input id="player-count-input" type="number" min="4" max="20" value="4"
+                class="w-full h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button type="button" id="inc-players-btn"
+                class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-slate-800 font-bold text-lg hover:bg-stone-100 btn-tactile flex items-center justify-center shrink-0">
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80 flex flex-col justify-center">
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+              Team Formation
+            </span>
+            <div class="grid grid-cols-2 gap-1.5 bg-stone-200/70 p-1 rounded-xl">
+              <button type="button" id="pairing-random-btn"
+                class="py-2 px-2 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-50 shadow-xs transition-all">
+                Random Teams
+              </button>
+              <button type="button" id="pairing-deliberate-btn"
+                class="py-2 px-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-slate-950 transition-all">
+                Deliberate Pairs
+              </button>
+            </div>
+          </div>
         </div>
-        <div id="team-inputs-container" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
-          <!-- Dynamically populated inputs -->
+
+        <p class="text-xs text-slate-600 bg-amber-50/80 border border-amber-200/80 rounded-xl px-3.5 py-2.5">
+          <strong>Odd number rule:</strong> Teams are formed in pairs, and if there is an odd number of people, one team gets 3 players. Both team scores and individual player stats are tracked.
+        </p>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+              Player Names
+            </label>
+            <button type="button" id="shuffle-player-names-btn"
+              class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline decoration-amber-400 underline-offset-2">
+              Fill Character Names
+            </button>
+          </div>
+          <div id="player-inputs-container" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <!-- Dynamically populated player inputs -->
+          </div>
+        </div>
+
+        <!-- Deliberate Pairing Builder (Shown when Deliberate Pairs is selected) -->
+        <div id="deliberate-pairing-box" class="hidden bg-stone-50 p-4 rounded-2xl border border-stone-300 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+              Choose Deliberate Pairings
+            </h3>
+            <button type="button" id="refresh-deliberate-btn"
+              class="text-xs font-bold text-amber-800 hover:underline">
+              Refresh from Player Names
+            </button>
+          </div>
+          <div id="deliberate-slots-container" class="space-y-2.5">
+            <!-- Dynamically populated pairing dropdowns -->
+          </div>
         </div>
       </div>
 
@@ -213,7 +301,7 @@
         <span id="teams-remaining-badge">Team 1 of 3</span>
       </div>
 
-      <!-- Previous Team Mini-Recap (Shown if a team just finished) -->
+      <!-- Previous Team Mini-Recap -->
       <div id="last-turn-recap" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left flex items-center justify-between">
         <div>
           <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Time's Up!</p>
@@ -235,9 +323,22 @@
         <h2 id="ready-team-name" class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight break-words px-2">
           The Hair Blair Bunch
         </h2>
+        <p id="ready-members-line" class="hidden text-sm font-semibold text-amber-900 bg-amber-50 border border-amber-200/80 inline-block px-3.5 py-1 rounded-full">
+          Members: Mark & Jeremy
+        </p>
         <p class="text-sm text-slate-600 font-medium">
           Pass the device to this team's clue-giver! (<span id="ready-duration-label">45</span>s on the clock)
         </p>
+      </div>
+
+      <!-- Active Clue-Giver Selector for Individual Players Mode -->
+      <div id="ready-player-picker" class="hidden bg-stone-50 rounded-2xl p-4 border border-stone-200/90 text-left space-y-2">
+        <label for="turn-player-select" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+          Who Is Taking This Turn? (Tracks Individual Score)
+        </label>
+        <select id="turn-player-select"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </select>
       </div>
 
       <!-- House Rules Reminder Box -->
@@ -265,10 +366,10 @@
     <!-- SCREEN 3: ACTIVE GAMEPLAY                  -->
     <!-- ========================================== -->
     <section id="screen-gameplay" class="hidden space-y-5">
-      <!-- Top Status Bar: Current Team, Live Score, and Countdown Timer -->
+      <!-- Top Status Bar -->
       <div class="bg-white/95 rounded-3xl p-4 sm:p-5 shadow-md border border-stone-200/90 flex items-center justify-between gap-3">
         <div class="min-w-0 flex-1">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Team</p>
+          <p id="active-team-subtitle" class="text-xs font-bold uppercase tracking-wider text-slate-500">Current Team</p>
           <h2 id="active-team-name" class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">
             Curse These Metal Hands
           </h2>
@@ -300,9 +401,8 @@
         </span>
       </div>
 
-      <!-- Three Action Buttons: Correct, Wrong, Skip -->
+      <!-- Three Action Buttons -->
       <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
-        <!-- WRONG BUTTON -->
         <button id="btn-wrong" type="button"
           class="py-4 sm:py-5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-rose-600/20 btn-tactile flex flex-col items-center justify-center gap-1">
           <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -311,7 +411,6 @@
           <span>Wrong</span>
         </button>
 
-        <!-- SKIP BUTTON -->
         <button id="btn-skip" type="button"
           class="py-4 sm:py-5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg shadow-amber-500/20 btn-tactile flex flex-col items-center justify-center gap-1">
           <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -320,7 +419,6 @@
           <span>Skip</span>
         </button>
 
-        <!-- CORRECT BUTTON -->
         <button id="btn-correct" type="button"
           class="py-4 sm:py-5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-600/20 btn-tactile flex flex-col items-center justify-center gap-1">
           <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -363,6 +461,42 @@
         <!-- Dynamically populated leaderboard rows -->
       </div>
 
+      <!-- Individual Performance Standings (Individual Players Mode Only) -->
+      <div id="individual-stats-section" class="hidden space-y-2.5 pt-2 border-t border-stone-200">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+          Individual Player Performance
+        </h3>
+        <div id="individual-stats-list" class="space-y-2">
+          <!-- Dynamically populated player rows -->
+        </div>
+      </div>
+
+      <!-- End-of-Round Change Teams Options (Individual Players Mode Only) -->
+      <div id="change-teams-panel" class="hidden bg-stone-50 p-4 rounded-2xl border border-stone-200/90 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            Change Teams for Next Round
+          </h3>
+          <button type="button" id="toggle-round-deliberate-btn"
+            class="text-xs font-bold text-amber-800 hover:underline">
+            Select Deliberate Pairing
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="rerandomize-teams-btn" type="button"
+            class="py-2.5 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-sm border border-amber-300 btn-tactile">
+            Randomise Teams Again
+          </button>
+          <button id="apply-round-deliberate-btn" type="button"
+            class="hidden py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-xs btn-tactile">
+            Save & Start With Deliberate Pairs
+          </button>
+        </div>
+        <div id="round-deliberate-container" class="hidden space-y-2 pt-1">
+          <!-- Populated on demand -->
+        </div>
+      </div>
+
       <!-- Remaining Bands Info -->
       <div class="text-center text-xs font-medium text-slate-500 bg-stone-100 py-2.5 px-4 rounded-xl">
         <span id="leaderboard-hat-status">112 unused bands remain in the hat.</span>
@@ -392,9 +526,6 @@
   <!-- APPLICATION LOGIC                          -->
   <!-- ========================================== -->
   <script>
-    /**
-     * 1. PRE-LOADED BANDS POOL (Deduplicated list of iconic & recognizable bands/artists)
-     */
     const MASTER_BAND_LIST = Array.from(new Set([
       "Snow Patrol", "Kasabian", "Coldplay", "Oasis", "Blur", "Pulp", 
       "Radiohead", "Arctic Monkeys", "The Beatles", "The Rolling Stones", "Queen",
@@ -449,9 +580,6 @@
       "Johnny Cash", "Dolly Parton", "Bruce Springsteen", "Bob Dylan"
     ]));
 
-    /**
-     * Fun Peep Show-inspired default team names
-     */
     const PEEP_SHOW_TEAM_NAMES = [
       "The Hair Blair Bunch",
       "Curse These Metal Hands",
@@ -465,15 +593,22 @@
       "The El Dude Brothers"
     ];
 
-    /**
-     * Game State Object
-     */
+    const PEEP_SHOW_PLAYER_NAMES = [
+      "Mark", "Jeremy", "Super Hans", "Sophie", "Johnson", "Dobby",
+      "Toni", "Gerrard", "Elena", "Big Suze", "Nancy", "Jeff",
+      "Gail", "Ben", "Ian", "Valerie", "April", "Zahra", "Barney", "Hofmann"
+    ];
+
     const state = {
-      teams: [],
+      setupMode: "teams",          // "teams" | "players"
+      playerPairingMode: "random", // "random" | "deliberate"
+      players: [],               // Array of { id, name, score, wrongCount, skipCount }
+      teams: [],                 // Array of { id, name, memberIds, score, wrongCount, skipCount }
       roundDuration: 45,
       cycleNumber: 1,
       unplayedTeamIds: [],
       currentTeamId: null,
+      currentPlayerId: null,
       turnScore: 0,
       availableBands: [],
       usedBands: new Set(),
@@ -485,7 +620,6 @@
       audioCtx: null
     };
 
-    // DOM Elements Cache
     const screens = {
       setup: document.getElementById("screen-setup"),
       ready: document.getElementById("screen-ready"),
@@ -494,13 +628,12 @@
     };
 
     const teamCountInput = document.getElementById("team-count-input");
+    const playerCountInput = document.getElementById("player-count-input");
     const timerSecondsInput = document.getElementById("timer-seconds-input");
     const teamInputsContainer = document.getElementById("team-inputs-container");
+    const playerInputsContainer = document.getElementById("player-inputs-container");
     const hatCounterBadge = document.getElementById("hat-counter-badge");
 
-    /**
-     * Web Audio API Sound Effects
-     */
     function playSound(type) {
       if (!state.soundEnabled) return;
       try {
@@ -558,14 +691,9 @@
           osc.start(now);
           osc.stop(now + 0.55);
         }
-      } catch (e) {
-        // Ignore audio errors on restricted devices
-      }
+      } catch (e) {}
     }
 
-    /**
-     * Toast Notification Helper
-     */
     let toastTimeout = null;
     function showToast(msg) {
       const banner = document.getElementById("toast-banner");
@@ -582,18 +710,12 @@
       document.getElementById("toast-banner").classList.add("hidden");
     }
 
-    /**
-     * Switch Visible Screen
-     */
     function showScreen(screenKey) {
       Object.values(screens).forEach(el => el.classList.add("hidden"));
       screens[screenKey].classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    /**
-     * Update Top Badge Showing Unused Bands Remaining in the Hat
-     */
     function updateHatCounterUI() {
       const count = state.availableBands.length;
       hatCounterBadge.textContent = `${count} band${count === 1 ? "" : "s"} in the hat`;
@@ -603,9 +725,63 @@
       }
     }
 
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
     /**
-     * Render Dynamic Team Name Inputs on Setup Screen
+     * Setup Mode Switching (Pre-Set Teams vs Individual Players)
      */
+    function setSetupMode(mode) {
+      state.setupMode = mode;
+      const teamsBtn = document.getElementById("mode-teams-btn");
+      const playersBtn = document.getElementById("mode-players-btn");
+      const teamsPanel = document.getElementById("setup-panel-teams");
+      const playersPanel = document.getElementById("setup-panel-players");
+
+      if (mode === "teams") {
+        teamsBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-amber-50 shadow-xs transition-all";
+        playersBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition-all";
+        teamsPanel.classList.remove("hidden");
+        playersPanel.classList.add("hidden");
+      } else {
+        playersBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-amber-50 shadow-xs transition-all";
+        teamsBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:text-slate-900 transition-all";
+        teamsPanel.classList.add("hidden");
+        playersPanel.classList.remove("hidden");
+        renderDeliberateSlots(document.getElementById("deliberate-slots-container"), getDraftPlayerNames());
+      }
+    }
+
+    function setPlayerPairingMode(pairingMode) {
+      state.playerPairingMode = pairingMode;
+      const randBtn = document.getElementById("pairing-random-btn");
+      const delibBtn = document.getElementById("pairing-deliberate-btn");
+      const delibBox = document.getElementById("deliberate-pairing-box");
+
+      if (pairingMode === "random") {
+        randBtn.className = "py-2 px-2 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-50 shadow-xs transition-all";
+        delibBtn.className = "py-2 px-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-slate-950 transition-all";
+        delibBox.classList.add("hidden");
+      } else {
+        delibBtn.className = "py-2 px-2 rounded-lg text-xs font-extrabold bg-slate-900 text-amber-50 shadow-xs transition-all";
+        randBtn.className = "py-2 px-2 rounded-lg text-xs font-extrabold text-slate-700 hover:text-slate-950 transition-all";
+        delibBox.classList.remove("hidden");
+        renderDeliberateSlots(document.getElementById("deliberate-slots-container"), getDraftPlayerNames());
+      }
+    }
+
     function renderTeamInputs(preserveExisting = true, randomizeNames = false) {
       let count = parseInt(teamCountInput.value, 10);
       if (isNaN(count) || count < 2) count = 2;
@@ -621,7 +797,7 @@
 
       let namePool = [...PEEP_SHOW_TEAM_NAMES];
       if (randomizeNames) {
-        namePool.sort(() => Math.random() - 0.5);
+        namePool = shuffleArray(namePool);
       }
 
       teamInputsContainer.innerHTML = "";
@@ -648,28 +824,175 @@
       }
     }
 
-    /**
-     * Shuffle Array In-Place (Fisher-Yates)
-     */
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+    function renderPlayerInputs(preserveExisting = true, fillNames = false) {
+      let count = parseInt(playerCountInput.value, 10);
+      if (isNaN(count) || count < 4) count = 4;
+      if (count > 20) count = 20;
+      playerCountInput.value = count;
+
+      const existingValues = [];
+      if (preserveExisting && !fillNames) {
+        playerInputsContainer.querySelectorAll("input").forEach(inp => {
+          existingValues.push(inp.value);
+        });
       }
-      return copy;
+
+      const pool = fillNames ? shuffleArray(PEEP_SHOW_PLAYER_NAMES) : PEEP_SHOW_PLAYER_NAMES;
+      playerInputsContainer.innerHTML = "";
+
+      for (let i = 0; i < count; i++) {
+        const defaultName = pool[i % pool.length];
+        const currentVal = existingValues[i] !== undefined ? existingValues[i] : (fillNames ? defaultName : "");
+
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-2.5";
+        row.innerHTML = `
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-amber-50 text-xs font-extrabold flex items-center justify-center shrink-0">
+            ${i + 1}
+          </span>
+          <input
+            type="text"
+            maxlength="30"
+            placeholder="${defaultName}"
+            value="${currentVal}"
+            data-default-name="${defaultName}"
+            class="player-name-input w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-300 text-slate-900 font-semibold text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+        `;
+        playerInputsContainer.appendChild(row);
+      }
+
+      if (state.playerPairingMode === "deliberate") {
+        renderDeliberateSlots(document.getElementById("deliberate-slots-container"), getDraftPlayerNames());
+      }
+    }
+
+    function getDraftPlayerNames() {
+      const inputs = Array.from(document.querySelectorAll(".player-name-input"));
+      const used = new Set();
+      return inputs.map((inp, idx) => {
+        const base = inp.value.trim() || inp.dataset.defaultName || `Player ${idx + 1}`;
+        let unique = base;
+        let n = 2;
+        while (used.has(unique.toLowerCase())) {
+          unique = `${base} (${n++})`;
+        }
+        used.add(unique.toLowerCase());
+        return unique;
+      });
     }
 
     /**
-     * Initialize & Start a Fresh Game from Setup
+     * Build team groups: pairs, or one team of 3 when count is odd.
      */
-    function startNewGame() {
-      const inputs = Array.from(document.querySelectorAll(".team-name-input"));
-      if (inputs.length < 2) {
-        showToast("Please add at least 2 teams to play!");
+    function buildRandomTeamsFromPlayers(playerList) {
+      const shuffled = shuffleArray(playerList);
+      const groups = [];
+      let i = 0;
+
+      // If odd number of players (>= 3), make the first group a team of 3
+      if (shuffled.length % 2 === 1 && shuffled.length >= 3) {
+        groups.push(shuffled.slice(0, 3));
+        i = 3;
+      }
+
+      while (i < shuffled.length) {
+        groups.push(shuffled.slice(i, i + 2));
+        i += 2;
+      }
+
+      return groups.map((members, idx) => ({
+        id: `team-${idx + 1}-${Date.now()}`,
+        name: members.map(m => m.name).join(" & "),
+        memberIds: members.map(m => m.id),
+        score: 0,
+        wrongCount: 0,
+        skipCount: 0
+      }));
+    }
+
+    /**
+     * Render Deliberate Pairing Selectors for a given container and list of player names
+     */
+    function renderDeliberateSlots(container, names) {
+      if (!container) return;
+      const total = names.length;
+      if (total < 4) {
+        container.innerHTML = `<p class="text-xs text-slate-500">Add at least 4 players to set pairings.</p>`;
         return;
       }
 
+      const teamCount = Math.floor(total / 2);
+      const hasOddThree = total % 2 === 1;
+      container.innerHTML = "";
+
+      for (let t = 0; t < teamCount; t++) {
+        const size = (t === 0 && hasOddThree) ? 3 : 2;
+        const row = document.createElement("div");
+        row.className = "bg-white p-3 rounded-xl border border-stone-200 space-y-2";
+
+        let selectsHtml = "";
+        for (let s = 0; s < size; s++) {
+          const defaultIdx = Math.min(total - 1, t * 2 + s);
+          const optionsHtml = names.map((nm, idx) =>
+            `<option value="${idx}" ${idx === defaultIdx ? "selected" : ""}>${escapeHtml(nm)}</option>`
+          ).join("");
+
+          selectsHtml += `
+            <select class="delib-member-select flex-1 min-w-[110px] px-2.5 py-2 rounded-lg bg-stone-50 border border-stone-300 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              ${optionsHtml}
+            </select>
+          `;
+        }
+
+        row.innerHTML = `
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+            Team ${t + 1} (${size} ${size === 3 ? "players — odd extra" : "pair"})
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${selectsHtml}
+          </div>
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    function readDeliberateTeamsFromContainer(container, playerObjects) {
+      const selects = Array.from(container.querySelectorAll(".delib-member-select"));
+      const chosenIndices = selects.map(sel => parseInt(sel.value, 10));
+      const uniqueIndices = new Set(chosenIndices);
+
+      if (uniqueIndices.size !== playerObjects.length) {
+        return { error: "Each person must be assigned to a team once with no duplicates." };
+      }
+
+      const groups = [];
+      let cursor = 0;
+      const teamCount = Math.floor(playerObjects.length / 2);
+      const hasOddThree = playerObjects.length % 2 === 1;
+
+      for (let t = 0; t < teamCount; t++) {
+        const size = (t === 0 && hasOddThree) ? 3 : 2;
+        const groupMembers = [];
+        for (let s = 0; s < size; s++) {
+          groupMembers.push(playerObjects[chosenIndices[cursor++]]);
+        }
+        groups.push(groupMembers);
+      }
+
+      const teams = groups.map((members, idx) => ({
+        id: `team-${idx + 1}-${Date.now()}`,
+        name: members.map(m => m.name).join(" & "),
+        memberIds: members.map(m => m.id),
+        score: 0,
+        wrongCount: 0,
+        skipCount: 0
+      }));
+
+      return { teams };
+    }
+
+    function startNewGame() {
       let duration = parseInt(timerSecondsInput.value, 10);
       if (isNaN(duration) || duration < 5) {
         duration = 45;
@@ -679,42 +1002,73 @@
         timerSecondsInput.value = 300;
       }
 
-      const usedNames = new Set();
-      state.teams = inputs.map((inp, idx) => {
-        let rawName = inp.value.trim();
-        if (!rawName) {
-          rawName = inp.dataset.defaultName || `Team ${idx + 1}`;
-        }
-        let uniqueName = rawName;
-        let suffix = 2;
-        while (usedNames.has(uniqueName.toLowerCase())) {
-          uniqueName = `${rawName} (${suffix++})`;
-        }
-        usedNames.add(uniqueName.toLowerCase());
-
-        return {
-          id: `team-${idx + 1}`,
-          name: uniqueName,
-          score: 0,
-          wrongCount: 0,
-          skipCount: 0
-        };
-      });
-
       state.roundDuration = duration;
       state.cycleNumber = 1;
       state.usedBands.clear();
       state.availableBands = shuffleArray(MASTER_BAND_LIST);
       updateHatCounterUI();
-
       document.getElementById("last-turn-recap").classList.add("hidden");
+
+      if (state.setupMode === "teams") {
+        state.players = [];
+        const inputs = Array.from(document.querySelectorAll(".team-name-input"));
+        if (inputs.length < 2) {
+          showToast("Please add at least 2 teams to play!");
+          return;
+        }
+
+        const usedNames = new Set();
+        state.teams = inputs.map((inp, idx) => {
+          let rawName = inp.value.trim() || inp.dataset.defaultName || `Team ${idx + 1}`;
+          let uniqueName = rawName;
+          let suffix = 2;
+          while (usedNames.has(uniqueName.toLowerCase())) {
+            uniqueName = `${rawName} (${suffix++})`;
+          }
+          usedNames.add(uniqueName.toLowerCase());
+
+          return {
+            id: `team-${idx + 1}`,
+            name: uniqueName,
+            memberIds: [],
+            score: 0,
+            wrongCount: 0,
+            skipCount: 0
+          };
+        });
+      } else {
+        const draftNames = getDraftPlayerNames();
+        if (draftNames.length < 4) {
+          showToast("Please enter at least 4 people to form teams!");
+          return;
+        }
+
+        state.players = draftNames.map((nm, idx) => ({
+          id: `player-${idx + 1}`,
+          name: nm,
+          score: 0,
+          wrongCount: 0,
+          skipCount: 0
+        }));
+
+        if (state.playerPairingMode === "deliberate") {
+          const res = readDeliberateTeamsFromContainer(
+            document.getElementById("deliberate-slots-container"),
+            state.players
+          );
+          if (res.error) {
+            showToast(res.error);
+            return;
+          }
+          state.teams = res.teams;
+        } else {
+          state.teams = buildRandomTeamsFromPlayers(state.players);
+        }
+      }
 
       startCycle();
     }
 
-    /**
-     * Begin a Cycle (Every Team Gets 1 Turn in Random Order)
-     */
     function startCycle() {
       if (state.availableBands.length === 0) {
         showToast("The hat is completely empty! No bands left to draw.");
@@ -726,9 +1080,6 @@
       pickNextRandomTeam();
     }
 
-    /**
-     * Randomly Pick One of the Remaining Teams for the Ready Screen
-     */
     function pickNextRandomTeam() {
       if (state.unplayedTeamIds.length === 0) {
         showLeaderboard();
@@ -754,12 +1105,32 @@
       document.getElementById("ready-team-name").textContent = team.name;
       document.getElementById("ready-duration-label").textContent = state.roundDuration;
 
+      const membersLine = document.getElementById("ready-members-line");
+      const playerPickerBox = document.getElementById("ready-player-picker");
+      const playerSelect = document.getElementById("turn-player-select");
+
+      if (state.setupMode === "players" && team.memberIds.length > 0) {
+        const teamPlayers = team.memberIds
+          .map(id => state.players.find(p => p.id === id))
+          .filter(Boolean);
+
+        membersLine.textContent = `Team Members: ${teamPlayers.map(p => p.name).join(" • ")}`;
+        membersLine.classList.remove("hidden");
+
+        playerSelect.innerHTML = teamPlayers
+          .map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${p.score} pts)</option>`)
+          .join("");
+        state.currentPlayerId = teamPlayers[0].id;
+        playerPickerBox.classList.remove("hidden");
+      } else {
+        state.currentPlayerId = null;
+        membersLine.classList.add("hidden");
+        playerPickerBox.classList.add("hidden");
+      }
+
       showScreen("ready");
     }
 
-    /**
-     * Draw a Unique Band Name from the Hat (Never Repeats)
-     */
     function drawNextBand() {
       if (state.availableBands.length === 0) {
         state.currentBand = null;
@@ -783,17 +1154,26 @@
       return true;
     }
 
-    /**
-     * Start the Active Gameplay Turn When Team Clicks "Ready"
-     */
     function startTeamTurn() {
       const team = state.teams.find(t => t.id === state.currentTeamId);
       if (!team) return;
+
+      if (state.setupMode === "players") {
+        const selectEl = document.getElementById("turn-player-select");
+        state.currentPlayerId = selectEl.value || (team.memberIds[0] || null);
+      }
+
+      const activePlayer = state.currentPlayerId
+        ? state.players.find(p => p.id === state.currentPlayerId)
+        : null;
 
       state.turnScore = 0;
       state.timeLeft = state.roundDuration;
       state.isTurnActive = true;
 
+      document.getElementById("active-team-subtitle").textContent = activePlayer
+        ? `${team.name} • Clue-Giver: ${activePlayer.name}`
+        : "Current Team";
       document.getElementById("active-team-name").textContent = team.name;
       document.getElementById("active-turn-score").textContent = "0";
       updateTimerVisuals();
@@ -818,9 +1198,6 @@
       }, 1000);
     }
 
-    /**
-     * Update Timer Display & Urgent Styling
-     */
     function updateTimerVisuals() {
       const timerDisplay = document.getElementById("timer-display");
       const timerBox = document.getElementById("timer-box");
@@ -835,34 +1212,35 @@
       }
     }
 
-    /**
-     * Handle User Action: Correct, Wrong, or Skip
-     */
     function handleBandAction(actionType) {
       if (!state.isTurnActive) return;
 
       const team = state.teams.find(t => t.id === state.currentTeamId);
       if (!team) return;
 
+      const player = state.currentPlayerId
+        ? state.players.find(p => p.id === state.currentPlayerId)
+        : null;
+
       if (actionType === "correct") {
         team.score += 1;
+        if (player) player.score += 1;
         state.turnScore += 1;
         document.getElementById("active-turn-score").textContent = state.turnScore;
         playSound("correct");
       } else if (actionType === "wrong") {
         team.wrongCount += 1;
+        if (player) player.wrongCount += 1;
         playSound("wrong");
       } else if (actionType === "skip") {
         team.skipCount += 1;
+        if (player) player.skipCount += 1;
         playSound("skip");
       }
 
       drawNextBand();
     }
 
-    /**
-     * End Active Turn When Timer Reaches 0 (or Hat Empties)
-     */
     function endActiveTurn(hatEmpty = false) {
       if (!state.isTurnActive) return;
       state.isTurnActive = false;
@@ -873,9 +1251,14 @@
       }
 
       const team = state.teams.find(t => t.id === state.currentTeamId);
+      const player = state.currentPlayerId
+        ? state.players.find(p => p.id === state.currentPlayerId)
+        : null;
 
       if (team) {
-        document.getElementById("recap-team-name").textContent = team.name;
+        document.getElementById("recap-team-name").textContent = player
+          ? `${team.name} (${player.name})`
+          : team.name;
         document.getElementById("recap-team-score").textContent = state.turnScore;
         document.getElementById("recap-score-pill").textContent = state.turnScore;
         document.getElementById("last-turn-recap").classList.remove("hidden");
@@ -888,9 +1271,6 @@
       }
     }
 
-    /**
-     * Render End-of-Cycle Leaderboard Sorted by Highest Correct Score
-     */
     function showLeaderboard() {
       clearInterval(state.timerInterval);
       state.isTurnActive = false;
@@ -918,6 +1298,10 @@
         const rankNum = idx + 1;
         const medal = rankNum === 1 ? "🥇" : rankNum === 2 ? "🥈" : rankNum === 3 ? "🥉" : `#${rankNum}`;
 
+        const membersLabel = team.memberIds && team.memberIds.length > 0
+          ? `Members: ${team.memberIds.map(id => state.players.find(p => p.id === id)?.name || "").filter(Boolean).join(", ")} • `
+          : "";
+
         const row = document.createElement("div");
         row.className = `flex items-center justify-between p-4 rounded-2xl border ${
           isFirst
@@ -932,8 +1316,8 @@
             </span>
             <div class="min-w-0">
               <p class="font-extrabold text-slate-900 truncate text-base sm:text-lg">${escapeHtml(team.name)}</p>
-              <p class="text-xs text-slate-500 font-medium">
-                Wrong: ${team.wrongCount} • Skipped: ${team.skipCount}
+              <p class="text-xs text-slate-500 font-medium truncate">
+                ${escapeHtml(membersLabel)}Wrong: ${team.wrongCount} • Skipped: ${team.skipCount}
               </p>
             </div>
           </div>
@@ -944,6 +1328,35 @@
         `;
         listEl.appendChild(row);
       });
+
+      const indivSection = document.getElementById("individual-stats-section");
+      const indivList = document.getElementById("individual-stats-list");
+      const changeTeamsPanel = document.getElementById("change-teams-panel");
+      const roundDelibContainer = document.getElementById("round-deliberate-container");
+      const applyRoundDelibBtn = document.getElementById("apply-round-deliberate-btn");
+
+      roundDelibContainer.classList.add("hidden");
+      applyRoundDelibBtn.classList.add("hidden");
+
+      if (state.setupMode === "players" && state.players.length > 0) {
+        indivSection.classList.remove("hidden");
+        changeTeamsPanel.classList.remove("hidden");
+
+        const rankedPlayers = [...state.players].sort((a, b) => b.score - a.score);
+        indivList.innerHTML = rankedPlayers.map((p, i) => `
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200/80">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xs font-black text-slate-500 w-5">#${i + 1}</span>
+              <span class="font-bold text-sm text-slate-900 truncate">${escapeHtml(p.name)}</span>
+              <span class="text-xs text-slate-500">(${p.wrongCount}W / ${p.skipCount}S)</span>
+            </div>
+            <span class="font-black text-base text-emerald-700">${p.score}</span>
+          </div>
+        `).join("");
+      } else {
+        indivSection.classList.add("hidden");
+        changeTeamsPanel.classList.add("hidden");
+      }
 
       const remainingCount = state.availableBands.length;
       const statusEl = document.getElementById("leaderboard-hat-status");
@@ -962,34 +1375,81 @@
       showScreen("leaderboard");
     }
 
-    /**
-     * Basic HTML Escaping for User-Entered Team Names
-     */
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    }
+    // Setup Mode & Pairing Listeners
+    document.getElementById("mode-teams-btn").addEventListener("click", () => setSetupMode("teams"));
+    document.getElementById("mode-players-btn").addEventListener("click", () => setSetupMode("players"));
+    document.getElementById("pairing-random-btn").addEventListener("click", () => setPlayerPairingMode("random"));
+    document.getElementById("pairing-deliberate-btn").addEventListener("click", () => setPlayerPairingMode("deliberate"));
 
-    /**
-     * Event Listeners Setup
-     */
     document.getElementById("dec-teams-btn").addEventListener("click", () => {
       teamCountInput.value = Math.max(2, (parseInt(teamCountInput.value, 10) || 3) - 1);
       renderTeamInputs(true, false);
     });
-
     document.getElementById("inc-teams-btn").addEventListener("click", () => {
       teamCountInput.value = Math.min(10, (parseInt(teamCountInput.value, 10) || 3) + 1);
       renderTeamInputs(true, false);
     });
+    teamCountInput.addEventListener("change", () => renderTeamInputs(true, false));
+    document.getElementById("shuffle-names-btn").addEventListener("click", () => renderTeamInputs(false, true));
 
-    teamCountInput.addEventListener("change", () => {
-      renderTeamInputs(true, false);
+    document.getElementById("dec-players-btn").addEventListener("click", () => {
+      playerCountInput.value = Math.max(4, (parseInt(playerCountInput.value, 10) || 4) - 1);
+      renderPlayerInputs(true, false);
+    });
+    document.getElementById("inc-players-btn").addEventListener("click", () => {
+      playerCountInput.value = Math.min(20, (parseInt(playerCountInput.value, 10) || 4) + 1);
+      renderPlayerInputs(true, false);
+    });
+    playerCountInput.addEventListener("change", () => renderPlayerInputs(true, false));
+    document.getElementById("shuffle-player-names-btn").addEventListener("click", () => renderPlayerInputs(false, true));
+    document.getElementById("refresh-deliberate-btn").addEventListener("click", () => {
+      renderDeliberateSlots(document.getElementById("deliberate-slots-container"), getDraftPlayerNames());
     });
 
-    document.getElementById("shuffle-names-btn").addEventListener("click", () => {
-      renderTeamInputs(false, true);
+    // End-of-Round Team Changing Listeners
+    document.getElementById("rerandomize-teams-btn").addEventListener("click", () => {
+      if (state.setupMode !== "players" || state.players.length < 4) return;
+      if (state.availableBands.length === 0) {
+        showToast("No bands left in the hat!");
+        return;
+      }
+      state.teams = buildRandomTeamsFromPlayers(state.players);
+      state.cycleNumber += 1;
+      document.getElementById("last-turn-recap").classList.add("hidden");
+      showToast("Teams re-randomised for the next round!");
+      startCycle();
+    });
+
+    document.getElementById("toggle-round-deliberate-btn").addEventListener("click", () => {
+      const container = document.getElementById("round-deliberate-container");
+      const applyBtn = document.getElementById("apply-round-deliberate-btn");
+      const isHidden = container.classList.contains("hidden");
+      if (isHidden) {
+        renderDeliberateSlots(container, state.players.map(p => p.name));
+        container.classList.remove("hidden");
+        applyBtn.classList.remove("hidden");
+      } else {
+        container.classList.add("hidden");
+        applyBtn.classList.add("hidden");
+      }
+    });
+
+    document.getElementById("apply-round-deliberate-btn").addEventListener("click", () => {
+      if (state.availableBands.length === 0) {
+        showToast("No bands left in the hat!");
+        return;
+      }
+      const container = document.getElementById("round-deliberate-container");
+      const res = readDeliberateTeamsFromContainer(container, state.players);
+      if (res.error) {
+        showToast(res.error);
+        return;
+      }
+      state.teams = res.teams;
+      state.cycleNumber += 1;
+      document.getElementById("last-turn-recap").classList.add("hidden");
+      showToast("Deliberate pairings set for the next round!");
+      startCycle();
     });
 
     document.querySelectorAll(".preset-sec-btn").forEach(btn => {
@@ -1051,6 +1511,7 @@
       state.availableBands = [...MASTER_BAND_LIST];
       updateHatCounterUI();
       renderTeamInputs(false, false);
+      renderPlayerInputs(false, false);
     });
   </script>
 </body>
