@@ -84,8 +84,8 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-200 selection:text-slate-900">
 
   <!-- Top Header / Pub Flatshare Branding -->
-  <header class="w-full max-w-2xl mx-auto pt-6 pb-2 px-4 flex items-center justify-between">
-    <div class="flex items-center gap-3">
+  <header class="w-full max-w-2xl mx-auto pt-6 pb-2 px-4 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-3 min-w-0">
       <!-- Bowler / Trilby Hat SVG Motif -->
       <div class="w-11 h-11 rounded-2xl bg-slate-900 text-amber-50 flex items-center justify-center shadow-md shrink-0">
         <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -93,27 +93,37 @@
           <path d="M6.1 12.2H17.9V13.6H6.1V12.2Z" fill="#d97706"/>
         </svg>
       </div>
-      <div>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
+      <div class="min-w-0">
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none truncate">
           The Hat Game
         </h1>
-        <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+        <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5 truncate">
           THE GAME IS TRADITIONAL • <span id="hat-counter-badge" class="text-amber-700 font-semibold">130 bands in the hat</span>
         </p>
       </div>
     </div>
 
-    <!-- Sound Toggle Button -->
-    <button id="sound-toggle-btn" type="button" title="Toggle sound effects"
-      class="w-10 h-10 rounded-xl bg-white/90 border border-stone-200 text-slate-700 hover:bg-stone-100 flex items-center justify-center shadow-xs btn-tactile shrink-0">
-      <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
-      </svg>
-      <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
-      </svg>
-    </button>
+    <!-- Header Controls: Edit Bands + Sound Toggle -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="open-bands-modal-btn" type="button" title="Customize your local band/song list"
+        class="h-10 px-3 rounded-xl bg-white/90 border border-stone-200 text-slate-800 hover:bg-amber-50 hover:border-amber-300 text-xs font-extrabold flex items-center gap-1.5 shadow-xs btn-tactile">
+        <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+        </svg>
+        <span class="hidden sm:inline">Edit Hat</span>
+      </button>
+
+      <button id="sound-toggle-btn" type="button" title="Toggle sound effects"
+        class="w-10 h-10 rounded-xl bg-white/90 border border-stone-200 text-slate-700 hover:bg-stone-100 flex items-center justify-center shadow-xs btn-tactile shrink-0">
+        <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z"/>
+        </svg>
+        <svg id="icon-sound-off" class="w-5 h-5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <!-- Main Content Container -->
@@ -129,14 +139,22 @@
     <!-- SCREEN 1: GAME SETUP                       -->
     <!-- ========================================== -->
     <section id="screen-setup" class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/90 space-y-6">
-      <div class="border-b border-stone-200 pb-4">
-        <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
-          House Rules & Setup
-        </span>
-        <h2 class="text-2xl font-extrabold text-slate-900">Set Up Your Game</h2>
-        <p class="text-sm text-slate-600 mt-1">
-          "Try not to be a filthy yellow"
-        </p>
+      <div class="border-b border-stone-200 pb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
+            House Rules & Setup
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900">Set Up Your Game</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            "Try not to be a filthy yellow"
+          </p>
+        </div>
+
+        <button type="button" id="setup-manage-bands-btn"
+          class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold flex items-center gap-1.5 btn-tactile">
+          <span>Customise Bands / Songs</span>
+          <span id="setup-band-count-pill" class="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[11px] font-black">130</span>
+        </button>
       </div>
 
       <!-- Clue Style Selector (Peep Show vs Never Mind the Buzzcocks) -->
@@ -571,16 +589,77 @@
 
   </main>
 
+  <!-- ========================================== -->
+  <!-- LOCAL BAND / SONG POOL CUSTOMISATION MODAL -->
+  <!-- ========================================== -->
+  <div id="bands-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Your Local Band & Song Pool</h3>
+          <p class="text-xs text-slate-500">
+            Saved automatically to this browser only (<span id="modal-total-count" class="font-bold text-amber-800">130</span> entries).
+          </p>
+        </div>
+        <button type="button" id="close-bands-modal-btn"
+          class="w-9 h-9 rounded-xl bg-white border border-stone-200 text-slate-600 hover:text-slate-950 font-bold flex items-center justify-center btn-tactile">
+          ✕
+        </button>
+      </div>
+
+      <!-- Add Single or Bulk Entries -->
+      <div class="p-5 border-b border-stone-200 space-y-3 bg-white">
+        <label for="new-band-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">
+          Add Band or Song (or paste comma / line-separated list)
+        </label>
+        <div class="flex gap-2">
+          <input id="new-band-input" type="text" placeholder="e.g. Kasabian, Mr. Brightside..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button type="button" id="add-band-btn"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-50 text-sm font-extrabold btn-tactile shrink-0">
+            Add
+          </button>
+        </div>
+
+        <!-- Search Filter -->
+        <div class="pt-1">
+          <input id="search-bands-input" type="text" placeholder="Search or filter your saved bands/songs..."
+            class="w-full px-3.5 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+      </div>
+
+      <!-- Scrollable List of Saved Bands -->
+      <div id="custom-bands-list" class="p-4 overflow-y-auto flex-1 space-y-1.5 bg-stone-50/50">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-stone-200 bg-stone-50 flex items-center justify-between gap-2">
+        <button type="button" id="reset-default-bands-btn"
+          class="px-3.5 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-extrabold btn-tactile">
+          Reset to Default List
+        </button>
+        <button type="button" id="done-bands-modal-btn"
+          class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs btn-tactile">
+          Done (Saved Locally)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Subtle Footer -->
   <footer class="w-full max-w-2xl mx-auto py-4 px-4 text-center text-xs text-slate-500">
-    "Hot Potato, Hot Potato!" — No bands repeat during a game.
+    "Hot Potato, Hot Potato!" — No bands repeat during a game. Custom edits are saved locally in your browser.
   </footer>
 
   <!-- ========================================== -->
   <!-- APPLICATION LOGIC                          -->
   <!-- ========================================== -->
   <script>
-    const MASTER_BAND_LIST = Array.from(new Set([
+    const LOCAL_BANDS_STORAGE_KEY = "peepShowHatGame_customBands_v1";
+
+    const DEFAULT_BAND_LIST = Array.from(new Set([
       "Snow Patrol", "Kasabian", "Coldplay", "Oasis", "Blur", "Pulp", 
       "Radiohead", "Arctic Monkeys", "The Beatles", "The Rolling Stones", "Queen",
       "Pink Floyd", "Led Zeppelin", "The Who", "The Clash", "Sex Pistols",
@@ -633,6 +712,32 @@
       "Bob Marley & The Wailers", "Stevie Wonder", 
       "Johnny Cash", "Dolly Parton", "Bruce Springsteen", "Bob Dylan"
     ]));
+
+    /**
+     * Load/Save Local User Band List (Stored strictly in this browser's localStorage)
+     */
+    function loadLocalBandPool() {
+      try {
+        const saved = localStorage.getItem(LOCAL_BANDS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return parsed.filter(item => typeof item === "string" && item.trim().length > 0);
+          }
+        }
+      } catch (e) {}
+      return [...DEFAULT_BAND_LIST];
+    }
+
+    function saveLocalBandPool(list) {
+      try {
+        localStorage.setItem(LOCAL_BANDS_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        showToast("Warning: Could not save to browser storage.");
+      }
+    }
+
+    let userBandPool = loadLocalBandPool();
 
     const PEEP_SHOW_TEAM_NAMES = [
       "The Hair Blair Bunch",
@@ -772,6 +877,14 @@
       if (footerEl) {
         footerEl.textContent = `${count} slip${count === 1 ? "" : "s"} remaining in hat`;
       }
+      const setupPill = document.getElementById("setup-band-count-pill");
+      if (setupPill) {
+        setupPill.textContent = userBandPool.length;
+      }
+      const modalCount = document.getElementById("modal-total-count");
+      if (modalCount) {
+        modalCount.textContent = userBandPool.length;
+      }
     }
 
     function shuffleArray(arr) {
@@ -787,6 +900,100 @@
       const div = document.createElement("div");
       div.textContent = str;
       return div.innerHTML;
+    }
+
+    /**
+     * Local Band / Song Pool Customisation Modal Logic
+     */
+    function renderCustomBandsModalList() {
+      const listEl = document.getElementById("custom-bands-list");
+      const query = document.getElementById("search-bands-input").value.trim().toLowerCase();
+      updateHatCounterUI();
+
+      const filtered = userBandPool
+        .map((name, index) => ({ name, index }))
+        .filter(item => !query || item.name.toLowerCase().includes(query));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 text-xs text-slate-500">
+            ${userBandPool.length === 0 ? "Your hat is empty! Add some bands or songs above." : "No matching bands or songs found."}
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-white border border-stone-200/90 hover:border-stone-300">
+          <span class="text-sm font-semibold text-slate-800 truncate pr-2">${escapeHtml(item.name)}</span>
+          <button type="button" data-remove-idx="${item.index}" title="Remove from your local list"
+            class="remove-band-btn w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+            ✕
+          </button>
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".remove-band-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.removeIdx, 10);
+          const removedName = userBandPool[idx];
+          if (removedName === undefined) return;
+          userBandPool.splice(idx, 1);
+          saveLocalBandPool(userBandPool);
+
+          // Also remove from active game pool if currently not yet drawn
+          state.availableBands = state.availableBands.filter(b => b !== removedName);
+          updateHatCounterUI();
+          renderCustomBandsModalList();
+        });
+      });
+    }
+
+    function addEntriesToLocalPool() {
+      const inputEl = document.getElementById("new-band-input");
+      const raw = inputEl.value.trim();
+      if (!raw) return;
+
+      // Support comma or newline separated entries
+      const parts = raw
+        .split(/[\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const existingLower = new Set(userBandPool.map(b => b.toLowerCase()));
+      let addedCount = 0;
+
+      parts.forEach(entry => {
+        if (!existingLower.has(entry.toLowerCase())) {
+          userBandPool.unshift(entry);
+          existingLower.add(entry.toLowerCase());
+          if (!state.usedBands.has(entry)) {
+            state.availableBands.push(entry);
+          }
+          addedCount++;
+        }
+      });
+
+      inputEl.value = "";
+      if (addedCount > 0) {
+        saveLocalBandPool(userBandPool);
+        updateHatCounterUI();
+        renderCustomBandsModalList();
+        showToast(`Added ${addedCount} ${addedCount === 1 ? "entry" : "entries"} to your local hat!`);
+      } else {
+        showToast("Already in your local hat list.");
+      }
+    }
+
+    function openBandsModal() {
+      document.getElementById("search-bands-input").value = "";
+      renderCustomBandsModalList();
+      document.getElementById("bands-modal").classList.remove("hidden");
+      document.getElementById("new-band-input").focus();
+    }
+
+    function closeBandsModal() {
+      document.getElementById("bands-modal").classList.add("hidden");
     }
 
     /**
@@ -1064,6 +1271,12 @@
     }
 
     function startNewGame() {
+      if (userBandPool.length === 0) {
+        showToast("Your local hat is empty! Add at least 1 band or song before starting.");
+        openBandsModal();
+        return;
+      }
+
       let duration = parseInt(timerSecondsInput.value, 10);
       if (isNaN(duration) || duration < 5) {
         duration = 45;
@@ -1077,7 +1290,7 @@
       state.roundDuration = duration;
       state.cycleNumber = 1;
       state.usedBands.clear();
-      state.availableBands = shuffleArray(MASTER_BAND_LIST);
+      state.availableBands = shuffleArray(userBandPool);
       updateHatCounterUI();
       document.getElementById("last-turn-recap").classList.add("hidden");
 
@@ -1278,7 +1491,6 @@
       document.getElementById("active-mode-pill").textContent =
         state.clueStyle === "buzzcocks" ? "Buzzcocks Hum Mode" : "Peep Show Describe Mode";
 
-      // Configure Skip button visibility based on setup option
       const actionsGrid = document.getElementById("gameplay-actions-grid");
       const skipBtn = document.getElementById("btn-skip");
       if (state.skipDisabled) {
@@ -1477,17 +1689,42 @@
       const anotherBtn = document.getElementById("play-another-round-btn");
 
       if (remainingCount === 0) {
-        statusEl.textContent = `All ${MASTER_BAND_LIST.length} bands have been pulled from the hat! Start a New Game to refill.`;
+        statusEl.textContent = `All ${userBandPool.length} bands/songs have been pulled from the hat! Start a New Game to refill.`;
         anotherBtn.disabled = true;
         anotherBtn.classList.add("opacity-50", "cursor-not-allowed");
       } else {
-        statusEl.textContent = `${remainingCount} unused band${remainingCount === 1 ? "" : "s"} still remain in the hat.`;
+        statusEl.textContent = `${remainingCount} unused slip${remainingCount === 1 ? "" : "s"} still remain in the hat.`;
         anotherBtn.disabled = false;
         anotherBtn.classList.remove("opacity-50", "cursor-not-allowed");
       }
 
       showScreen("leaderboard");
     }
+
+    // Local Band Customisation Modal Listeners
+    document.getElementById("open-bands-modal-btn").addEventListener("click", openBandsModal);
+    document.getElementById("setup-manage-bands-btn").addEventListener("click", openBandsModal);
+    document.getElementById("close-bands-modal-btn").addEventListener("click", closeBandsModal);
+    document.getElementById("done-bands-modal-btn").addEventListener("click", closeBandsModal);
+    document.getElementById("add-band-btn").addEventListener("click", addEntriesToLocalPool);
+    document.getElementById("new-band-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addEntriesToLocalPool();
+      }
+    });
+    document.getElementById("search-bands-input").addEventListener("input", renderCustomBandsModalList);
+    document.getElementById("reset-default-bands-btn").addEventListener("click", () => {
+      userBandPool = [...DEFAULT_BAND_LIST];
+      saveLocalBandPool(userBandPool);
+      state.availableBands = userBandPool.filter(b => !state.usedBands.has(b));
+      updateHatCounterUI();
+      renderCustomBandsModalList();
+      showToast("Reset your local hat to the default list!");
+    });
+    document.getElementById("bands-modal").addEventListener("click", (e) => {
+      if (e.target.id === "bands-modal") closeBandsModal();
+    });
 
     // Clue Style Listeners
     document.getElementById("style-peepshow-btn").addEventListener("click", () => setClueStyle("peepshow"));
@@ -1589,6 +1826,10 @@
     document.getElementById("btn-skip").addEventListener("click", () => handleBandAction("skip"));
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("bands-modal").classList.contains("hidden")) {
+        closeBandsModal();
+        return;
+      }
       if (!state.isTurnActive) return;
       if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
@@ -1609,7 +1850,7 @@
     document.getElementById("new-game-btn").addEventListener("click", () => {
       clearInterval(state.timerInterval);
       state.isTurnActive = false;
-      state.availableBands = [...MASTER_BAND_LIST];
+      state.availableBands = [...userBandPool];
       updateHatCounterUI();
       showScreen("setup");
     });
@@ -1622,7 +1863,7 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      state.availableBands = [...MASTER_BAND_LIST];
+      state.availableBands = [...userBandPool];
       updateHatCounterUI();
       renderTeamInputs(false, false);
       renderPlayerInputs(false, false);
