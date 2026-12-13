@@ -139,7 +139,39 @@
         </p>
       </div>
 
-      <!-- Mode Selector Tabs -->
+      <!-- Clue Style Selector (Peep Show vs Never Mind the Buzzcocks) -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+          Clue Style
+        </label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="style-peepshow-btn"
+            class="p-3.5 rounded-2xl border-2 border-slate-900 bg-slate-900 text-amber-50 text-left transition-all btn-tactile">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Option 1 • TV Show</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200">Active</span>
+            </div>
+            <div class="font-extrabold text-base mt-1">Peep Show Rules</div>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Describe the band without saying the band name, song names, or band members.
+            </p>
+          </button>
+
+          <button type="button" id="style-buzzcocks-btn"
+            class="p-3.5 rounded-2xl border-2 border-stone-200 bg-stone-50 text-slate-800 hover:border-stone-300 text-left transition-all btn-tactile">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Option 2 • Intros Round</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-stone-200 text-slate-600 hidden">Active</span>
+            </div>
+            <div class="font-extrabold text-base mt-1">Never Mind the Buzzcocks</div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+              Hum or do vocal renditions of the artist's biggest songs without saying words.
+            </p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Team Setup Mode Selector Tabs -->
       <div class="bg-stone-100 p-1.5 rounded-2xl grid grid-cols-2 gap-1.5 border border-stone-200/80">
         <button type="button" id="mode-teams-btn"
           class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 text-amber-50 shadow-xs transition-all">
@@ -151,19 +183,37 @@
         </button>
       </div>
 
-      <!-- Timer Duration Selector -->
-      <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
-        <label for="timer-seconds-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
-          Seconds Per Turn
-        </label>
-        <div class="flex items-center gap-2">
-          <input id="timer-seconds-input" type="number" min="10" max="300" value="45"
-            class="w-24 h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shrink-0" />
-          <div class="flex gap-1.5 flex-1">
-            <button type="button" data-sec="30" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">30s</button>
-            <button type="button" data-sec="45" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 btn-tactile">45s</button>
-            <button type="button" data-sec="60" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">60s</button>
+      <!-- Timer Duration & Disable Skip Toggle -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
+          <label for="timer-seconds-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+            Seconds Per Turn
+          </label>
+          <div class="flex items-center gap-2">
+            <input id="timer-seconds-input" type="number" min="10" max="300" value="45"
+              class="w-20 h-11 text-center font-extrabold text-lg bg-white border border-stone-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 shrink-0" />
+            <div class="flex gap-1.5 flex-1">
+              <button type="button" data-sec="30" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">30s</button>
+              <button type="button" data-sec="45" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-slate-900 text-white border border-slate-900 btn-tactile">45s</button>
+              <button type="button" data-sec="60" class="preset-sec-btn flex-1 h-11 rounded-xl text-xs font-bold bg-white border border-stone-300 text-slate-700 hover:bg-amber-50 btn-tactile">60s</button>
+            </div>
           </div>
+        </div>
+
+        <!-- Disable Skip Button Option -->
+        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200/80 flex items-center justify-between gap-3">
+          <div>
+            <label for="disable-skip-checkbox" class="block text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer">
+              Disable Skip Button
+            </label>
+            <p class="text-xs text-slate-500 mt-1">
+              No passing—teams must play every band drawn.
+            </p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input id="disable-skip-checkbox" type="checkbox" class="sr-only peer" />
+            <div class="w-12 h-7 bg-stone-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-amber-500 rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-[22px] after:w-[22px] after:transition-all peer-checked:bg-slate-900"></div>
+          </label>
         </div>
       </div>
 
@@ -264,7 +314,7 @@
           </div>
         </div>
 
-        <!-- Deliberate Pairing Builder (Shown when Deliberate Pairs is selected) -->
+        <!-- Deliberate Pairing Builder -->
         <div id="deliberate-pairing-box" class="hidden bg-stone-50 p-4 rounded-2xl border border-stone-300 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
@@ -341,16 +391,21 @@
         </select>
       </div>
 
-      <!-- House Rules Reminder Box -->
+      <!-- Dynamic House Rules Reminder Box -->
       <div class="bg-stone-50 rounded-2xl p-5 border border-stone-200/90 text-left space-y-2.5">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-          </svg>
-          Quick Rules
-        </h3>
-        <ul class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
-          <li>Describe the band without saying any part of their name or song names.</li>
+        <div class="flex items-center justify-between">
+          <h3 id="ready-rules-heading" class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+            </svg>
+            <span>Quick Rules — Peep Show Mode</span>
+          </h3>
+          <span id="ready-skip-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-slate-700">
+            Skip Enabled
+          </span>
+        </div>
+        <ul id="ready-rules-list" class="text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+          <li>Describe the band without saying the band name, song names, or band members' names.</li>
           <li>No "sounds like", rhyming clues, or spelling out letters.</li>
         </ul>
       </div>
@@ -373,9 +428,14 @@
           <h2 id="active-team-name" class="text-lg sm:text-xl font-extrabold text-slate-900 truncate">
             Curse These Metal Hands
           </h2>
-          <div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">
-            <span>Turn Score:</span>
-            <span id="active-turn-score" class="text-sm font-black">0</span>
+          <div class="mt-1 flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">
+              <span>Turn Score:</span>
+              <span id="active-turn-score" class="text-sm font-black">0</span>
+            </span>
+            <span id="active-mode-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">
+              Describe Mode
+            </span>
           </div>
         </div>
 
@@ -401,26 +461,20 @@
         </span>
       </div>
 
-      <!-- Three Action Buttons -->
-      <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-1">
-        <button id="btn-wrong" type="button"
-          class="py-4 sm:py-5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-rose-600/20 btn-tactile flex flex-col items-center justify-center gap-1">
-          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-          <span>Wrong</span>
-        </button>
-
+      <!-- Action Buttons: Skip (optional) & Correct -->
+      <div id="gameplay-actions-grid" class="grid grid-cols-2 gap-3 sm:gap-4 pt-1">
+        <!-- SKIP BUTTON -->
         <button id="btn-skip" type="button"
-          class="py-4 sm:py-5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg shadow-amber-500/20 btn-tactile flex flex-col items-center justify-center gap-1">
+          class="py-4 sm:py-5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-base sm:text-lg shadow-lg shadow-amber-500/20 btn-tactile flex flex-col items-center justify-center gap-1">
           <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
           </svg>
           <span>Skip</span>
         </button>
 
+        <!-- CORRECT BUTTON -->
         <button id="btn-correct" type="button"
-          class="py-4 sm:py-5 px-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-600/20 btn-tactile flex flex-col items-center justify-center gap-1">
+          class="py-4 sm:py-5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-600/20 btn-tactile flex flex-col items-center justify-center gap-1">
           <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
           </svg>
@@ -600,10 +654,12 @@
     ];
 
     const state = {
+      clueStyle: "peepshow",       // "peepshow" | "buzzcocks"
+      skipDisabled: false,         // true when Skip button is disabled
       setupMode: "teams",          // "teams" | "players"
       playerPairingMode: "random", // "random" | "deliberate"
-      players: [],               // Array of { id, name, score, wrongCount, skipCount }
-      teams: [],                 // Array of { id, name, memberIds, score, wrongCount, skipCount }
+      players: [],               // Array of { id, name, score, skipCount }
+      teams: [],                 // Array of { id, name, memberIds, score, skipCount }
       roundDuration: 45,
       cycleNumber: 1,
       unplayedTeamIds: [],
@@ -630,6 +686,7 @@
     const teamCountInput = document.getElementById("team-count-input");
     const playerCountInput = document.getElementById("player-count-input");
     const timerSecondsInput = document.getElementById("timer-seconds-input");
+    const disableSkipCheckbox = document.getElementById("disable-skip-checkbox");
     const teamInputsContainer = document.getElementById("team-inputs-container");
     const playerInputsContainer = document.getElementById("player-inputs-container");
     const hatCounterBadge = document.getElementById("hat-counter-badge");
@@ -660,14 +717,6 @@
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
           osc.start(now);
           osc.stop(now + 0.25);
-        } else if (type === "wrong") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(150, now);
-          osc.frequency.linearRampToValueAtTime(110, now + 0.22);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          osc.start(now);
-          osc.stop(now + 0.24);
         } else if (type === "skip") {
           osc.type = "sine";
           osc.frequency.setValueAtTime(340, now);
@@ -738,6 +787,37 @@
       const div = document.createElement("div");
       div.textContent = str;
       return div.innerHTML;
+    }
+
+    /**
+     * Clue Style Switching (Peep Show Rules vs Never Mind the Buzzcocks)
+     */
+    function setClueStyle(style) {
+      state.clueStyle = style;
+      const peepBtn = document.getElementById("style-peepshow-btn");
+      const buzzBtn = document.getElementById("style-buzzcocks-btn");
+
+      if (style === "peepshow") {
+        peepBtn.className = "p-3.5 rounded-2xl border-2 border-slate-900 bg-slate-900 text-amber-50 text-left transition-all btn-tactile";
+        peepBtn.querySelector("span:first-child").className = "text-xs font-extrabold uppercase tracking-wider text-amber-300";
+        peepBtn.querySelector("span:last-child").classList.remove("hidden");
+        peepBtn.querySelector("p").className = "text-xs text-slate-300 mt-1 leading-relaxed";
+
+        buzzBtn.className = "p-3.5 rounded-2xl border-2 border-stone-200 bg-stone-50 text-slate-800 hover:border-stone-300 text-left transition-all btn-tactile";
+        buzzBtn.querySelector("span:first-child").className = "text-xs font-extrabold uppercase tracking-wider text-amber-700";
+        buzzBtn.querySelector("span:last-child").classList.add("hidden");
+        buzzBtn.querySelector("p").className = "text-xs text-slate-600 mt-1 leading-relaxed";
+      } else {
+        buzzBtn.className = "p-3.5 rounded-2xl border-2 border-slate-900 bg-slate-900 text-amber-50 text-left transition-all btn-tactile";
+        buzzBtn.querySelector("span:first-child").className = "text-xs font-extrabold uppercase tracking-wider text-amber-300";
+        buzzBtn.querySelector("span:last-child").classList.remove("hidden");
+        buzzBtn.querySelector("p").className = "text-xs text-slate-300 mt-1 leading-relaxed";
+
+        peepBtn.className = "p-3.5 rounded-2xl border-2 border-stone-200 bg-stone-50 text-slate-800 hover:border-stone-300 text-left transition-all btn-tactile";
+        peepBtn.querySelector("span:first-child").className = "text-xs font-extrabold uppercase tracking-wider text-amber-700";
+        peepBtn.querySelector("span:last-child").classList.add("hidden");
+        peepBtn.querySelector("p").className = "text-xs text-slate-600 mt-1 leading-relaxed";
+      }
     }
 
     /**
@@ -882,15 +962,11 @@
       });
     }
 
-    /**
-     * Build team groups: pairs, or one team of 3 when count is odd.
-     */
     function buildRandomTeamsFromPlayers(playerList) {
       const shuffled = shuffleArray(playerList);
       const groups = [];
       let i = 0;
 
-      // If odd number of players (>= 3), make the first group a team of 3
       if (shuffled.length % 2 === 1 && shuffled.length >= 3) {
         groups.push(shuffled.slice(0, 3));
         i = 3;
@@ -906,14 +982,10 @@
         name: members.map(m => m.name).join(" & "),
         memberIds: members.map(m => m.id),
         score: 0,
-        wrongCount: 0,
         skipCount: 0
       }));
     }
 
-    /**
-     * Render Deliberate Pairing Selectors for a given container and list of player names
-     */
     function renderDeliberateSlots(container, names) {
       if (!container) return;
       const total = names.length;
@@ -985,7 +1057,6 @@
         name: members.map(m => m.name).join(" & "),
         memberIds: members.map(m => m.id),
         score: 0,
-        wrongCount: 0,
         skipCount: 0
       }));
 
@@ -1002,6 +1073,7 @@
         timerSecondsInput.value = 300;
       }
 
+      state.skipDisabled = disableSkipCheckbox.checked;
       state.roundDuration = duration;
       state.cycleNumber = 1;
       state.usedBands.clear();
@@ -1032,7 +1104,6 @@
             name: uniqueName,
             memberIds: [],
             score: 0,
-            wrongCount: 0,
             skipCount: 0
           };
         });
@@ -1047,7 +1118,6 @@
           id: `player-${idx + 1}`,
           name: nm,
           score: 0,
-          wrongCount: 0,
           skipCount: 0
         }));
 
@@ -1080,6 +1150,34 @@
       pickNextRandomTeam();
     }
 
+    function updateReadyRulesUI() {
+      const headingSpan = document.querySelector("#ready-rules-heading span");
+      const rulesList = document.getElementById("ready-rules-list");
+      const skipBadge = document.getElementById("ready-skip-badge");
+
+      if (state.skipDisabled) {
+        skipBadge.textContent = "Skip Disabled";
+        skipBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
+      } else {
+        skipBadge.textContent = "Skip Enabled";
+        skipBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-slate-700";
+      }
+
+      if (state.clueStyle === "buzzcocks") {
+        headingSpan.textContent = "Quick Rules — Never Mind the Buzzcocks";
+        rulesList.innerHTML = `
+          <li>Hum, whistle, or do vocal renditions of the artist's biggest songs.</li>
+          <li>Strictly no saying words, lyrics, band names, or band members.</li>
+        `;
+      } else {
+        headingSpan.textContent = "Quick Rules — Peep Show Mode";
+        rulesList.innerHTML = `
+          <li>Describe the band without saying the band name, song names, or band members.</li>
+          <li>No "sounds like", rhyming clues, or spelling out letters.</li>
+        `;
+      }
+    }
+
     function pickNextRandomTeam() {
       if (state.unplayedTeamIds.length === 0) {
         showLeaderboard();
@@ -1104,6 +1202,7 @@
       document.getElementById("teams-remaining-badge").textContent = `Team ${turnNumber} of ${state.teams.length}`;
       document.getElementById("ready-team-name").textContent = team.name;
       document.getElementById("ready-duration-label").textContent = state.roundDuration;
+      updateReadyRulesUI();
 
       const membersLine = document.getElementById("ready-members-line");
       const playerPickerBox = document.getElementById("ready-player-picker");
@@ -1176,6 +1275,22 @@
         : "Current Team";
       document.getElementById("active-team-name").textContent = team.name;
       document.getElementById("active-turn-score").textContent = "0";
+      document.getElementById("active-mode-pill").textContent =
+        state.clueStyle === "buzzcocks" ? "Buzzcocks Hum Mode" : "Peep Show Describe Mode";
+
+      // Configure Skip button visibility based on setup option
+      const actionsGrid = document.getElementById("gameplay-actions-grid");
+      const skipBtn = document.getElementById("btn-skip");
+      if (state.skipDisabled) {
+        skipBtn.classList.add("hidden");
+        actionsGrid.classList.remove("grid-cols-2");
+        actionsGrid.classList.add("grid-cols-1");
+      } else {
+        skipBtn.classList.remove("hidden");
+        actionsGrid.classList.remove("grid-cols-1");
+        actionsGrid.classList.add("grid-cols-2");
+      }
+
       updateTimerVisuals();
 
       const hasBand = drawNextBand();
@@ -1214,6 +1329,7 @@
 
     function handleBandAction(actionType) {
       if (!state.isTurnActive) return;
+      if (actionType === "skip" && state.skipDisabled) return;
 
       const team = state.teams.find(t => t.id === state.currentTeamId);
       if (!team) return;
@@ -1228,10 +1344,6 @@
         state.turnScore += 1;
         document.getElementById("active-turn-score").textContent = state.turnScore;
         playSound("correct");
-      } else if (actionType === "wrong") {
-        team.wrongCount += 1;
-        if (player) player.wrongCount += 1;
-        playSound("wrong");
       } else if (actionType === "skip") {
         team.skipCount += 1;
         if (player) player.skipCount += 1;
@@ -1299,8 +1411,10 @@
         const medal = rankNum === 1 ? "🥇" : rankNum === 2 ? "🥈" : rankNum === 3 ? "🥉" : `#${rankNum}`;
 
         const membersLabel = team.memberIds && team.memberIds.length > 0
-          ? `Members: ${team.memberIds.map(id => state.players.find(p => p.id === id)?.name || "").filter(Boolean).join(", ")} • `
+          ? `Members: ${team.memberIds.map(id => state.players.find(p => p.id === id)?.name || "").filter(Boolean).join(", ")}`
           : "";
+        const skipLabel = state.skipDisabled ? "" : `Skipped: ${team.skipCount}`;
+        const subLine = [membersLabel, skipLabel].filter(Boolean).join(" • ") || "Ready for next round";
 
         const row = document.createElement("div");
         row.className = `flex items-center justify-between p-4 rounded-2xl border ${
@@ -1317,7 +1431,7 @@
             <div class="min-w-0">
               <p class="font-extrabold text-slate-900 truncate text-base sm:text-lg">${escapeHtml(team.name)}</p>
               <p class="text-xs text-slate-500 font-medium truncate">
-                ${escapeHtml(membersLabel)}Wrong: ${team.wrongCount} • Skipped: ${team.skipCount}
+                ${escapeHtml(subLine)}
               </p>
             </div>
           </div>
@@ -1348,7 +1462,7 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="text-xs font-black text-slate-500 w-5">#${i + 1}</span>
               <span class="font-bold text-sm text-slate-900 truncate">${escapeHtml(p.name)}</span>
-              <span class="text-xs text-slate-500">(${p.wrongCount}W / ${p.skipCount}S)</span>
+              ${state.skipDisabled ? "" : `<span class="text-xs text-slate-500">(${p.skipCount} skipped)</span>`}
             </div>
             <span class="font-black text-base text-emerald-700">${p.score}</span>
           </div>
@@ -1374,6 +1488,10 @@
 
       showScreen("leaderboard");
     }
+
+    // Clue Style Listeners
+    document.getElementById("style-peepshow-btn").addEventListener("click", () => setClueStyle("peepshow"));
+    document.getElementById("style-buzzcocks-btn").addEventListener("click", () => setClueStyle("buzzcocks"));
 
     // Setup Mode & Pairing Listeners
     document.getElementById("mode-teams-btn").addEventListener("click", () => setSetupMode("teams"));
@@ -1468,7 +1586,6 @@
     document.getElementById("start-game-btn").addEventListener("click", startNewGame);
     document.getElementById("team-ready-btn").addEventListener("click", startTeamTurn);
     document.getElementById("btn-correct").addEventListener("click", () => handleBandAction("correct"));
-    document.getElementById("btn-wrong").addEventListener("click", () => handleBandAction("wrong"));
     document.getElementById("btn-skip").addEventListener("click", () => handleBandAction("skip"));
 
     document.addEventListener("keydown", (e) => {
@@ -1476,12 +1593,9 @@
       if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
         handleBandAction("correct");
-      } else if (e.key === "ArrowDown" || e.key === " ") {
+      } else if ((e.key === "ArrowDown" || e.key === " ") && !state.skipDisabled) {
         e.preventDefault();
         handleBandAction("skip");
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        handleBandAction("wrong");
       }
     });
 
